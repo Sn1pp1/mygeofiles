@@ -171,9 +171,11 @@ ahrefs.com
 ai-chat.bsg.brave.com
 ai.com
 ai.google.dev
+ai.meta.com
 ai.studio
 aicode.googleapis.com
 aida.googleapis.com
+aidemos.meta.com
 aihelper.website
 aimlab.gg
 aimlabs.com
@@ -3498,6 +3500,7 @@ vesty.co.il
 vhd.zetflix.online
 via0.com
 viber.com
+vibes.ai
 vice.com
 video.twimg.com
 video.twimg.com.cdn.cloudflare.net
