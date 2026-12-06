@@ -228,6 +228,7 @@ shnflac.net
 shubt.net
 siambt.com
 stairs.lat
+static.nyap2p.com
 su-data.com
 sukebei.tracker.wf
 supertracker.cc.cd
@@ -343,6 +344,7 @@ tracker.etree.org
 tracker.evergarden.uk
 tracker.ex.ua
 tracker.farted.net
+tracker.fastpeer.top
 tracker.filemail.com
 tracker.filepit.to
 tracker.files.fm
@@ -497,6 +499,7 @@ trakx.herokuapp.com
 tribalmixes.com
 trun.tom.ru
 tsundere.pw
+tycho.sytes.net
 u.wwwww.wtf
 uatracker.net
 udp-tracker.adgk.net
