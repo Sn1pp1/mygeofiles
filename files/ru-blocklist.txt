@@ -2657,6 +2657,7 @@ play.google.com
 play.googleapis.com
 play2go.cloud
 playboy.com
+playlistmachinery.com
 playmation.com
 playnintendo.com
 plugin-alliance.com
@@ -2800,6 +2801,8 @@ quiz.directory
 quora.com
 quora.com.cdn.cloudflare.net
 qwant.com
+qwen.ai
+qwenlm.ai
 r4.err.ee
 rabbit-hole-1.gitbook.io
 radarr.servarr.com
@@ -3079,6 +3082,7 @@ slifki.biz
 smartbear.co
 smartbear.com
 smartdeploy.com
+smarterplaylists.playlistmachinery.com
 smarttv.zeasn.tv
 smarttvcdn.online
 sms-activate.io
