@@ -106,3 +106,4 @@ yandexwebcache.org
 playlistmachinery.com
 smarterplaylists.playlistmachinery.com
 koalaclash.rw
+boosty.to
