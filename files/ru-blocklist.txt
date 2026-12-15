@@ -1513,6 +1513,7 @@ fw-download.ubnt.com
 fw-update.ubnt.com
 fxnetwork.com
 fxnetworks.com
+g.ai
 g2a.com
 g711.org
 gacebook.com
@@ -3496,6 +3497,7 @@ ukrtelcdn.net
 ultimaker.com
 ultraedit.com
 underver.se
+undetectable.ai
 undress.cc
 unfiltered.adguard-dns.com
 unian.net
@@ -3851,6 +3853,7 @@ your-storageshare.de
 yourdictionary.com
 youtrack.cloud
 youtu.be
+youtube-3rd-party.com
 youtube-nocookie.com
 youtube-ui.l.google.com
 youtube.ae
