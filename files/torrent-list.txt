@@ -241,6 +241,7 @@ t1.hloli.org
 t1.itrus.su
 t1.leech.ie
 t1.pow7.com
+t1.torrentstream.org
 t2.itrus.su
 t2.leech.ie
 t2.pow7.com
@@ -405,6 +406,7 @@ tracker.okade.pro
 tracker.onetracker.net
 tracker.open-internet.nl
 tracker.openbittorrent.com
+tracker.openface.co
 tracker.opentorrent.top
 tracker.opentracker.se
 tracker.opentrackr.com
