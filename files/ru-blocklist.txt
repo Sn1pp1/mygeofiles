@@ -456,6 +456,7 @@ botorch.org
 bowsersinsidestory.com
 bradyid.com
 brave.com
+brave.software
 bravesoftware.com
 brawlstarsgame.com
 bricklink.com
