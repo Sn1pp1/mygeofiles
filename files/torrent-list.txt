@@ -114,7 +114,6 @@ git.vulnix.sh
 grifon.info
 h4.trakx.nibba.trade
 hdreactor.org
-hidden.torrentonline.cc
 home.yxgz.club
 ht.therarbg.to
 hub.bugout.link
@@ -502,7 +501,6 @@ trakx.herokuapp.com
 tribalmixes.com
 trun.tom.ru
 tsundere.pw
-tycho.sytes.net
 u.wwwww.wtf
 uatracker.net
 udp-tracker.adgk.net
