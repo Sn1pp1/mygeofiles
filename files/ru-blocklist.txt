@@ -206,6 +206,7 @@ aisandbox-pa.googleapis.com
 aistudio.google.com
 aitestkitchen.withgoogle.com
 aiv-cdn.net
+ajay.app
 akasha.world
 akc.org
 akenai.host
@@ -3165,6 +3166,7 @@ spitfireaudio.com
 splatoon2tournament.com
 splunk.com
 splunkcloud.com
+sponsor.ajay.app
 sportsfacebook.com
 sportstream.com
 spoti.fi
