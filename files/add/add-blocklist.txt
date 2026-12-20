@@ -109,3 +109,5 @@ sponsor.ajay.app
 ajay.app
 coopervision.ru
 arenacraft.fun
+magnit.help
+artstation.com
