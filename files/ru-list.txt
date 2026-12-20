@@ -2318,6 +2318,7 @@ vtb.digital
 vtb.promo
 vtb.ru
 vtb24.com
+vtb24.ru
 vtbbo.ru
 vtbcareer.com
 vtbe.ru
