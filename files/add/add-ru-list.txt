@@ -145,3 +145,6 @@ mts.cloud
 mts.ru
 t2.ru
 tele2.ru
+vtb24.ru
+vtb.ru
+dixy.ru
