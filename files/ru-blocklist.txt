@@ -339,6 +339,7 @@ arkoselabs.com
 arm.com
 artifacts.elastic.co
 artificialanalysis.ai
+artstation.com
 as6723.net
 askfacebook.net
 askfacebook.org
@@ -2152,6 +2153,7 @@ magentocommerce.com
 magentoliveconference.com
 magentomobile.com
 magnific.com
+magnit.help
 mail-api.proton.me
 mail.protonmail.com
 mailerlite.com
