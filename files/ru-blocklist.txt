@@ -2114,6 +2114,8 @@ login.amd.com
 logo.com
 lokinet.org
 lolz.guru
+lolz.live
+lolzteam.net
 lookerstudio.google.com
 lostfilm.download
 lostfilm.run
