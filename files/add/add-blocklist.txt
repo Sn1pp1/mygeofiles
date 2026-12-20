@@ -1,5 +1,6 @@
 ahc.ovh
 aihelper.website
+ajay.app
 akenai.host
 akenai.org
 alador.space
@@ -18,6 +19,8 @@ api.srvkp.net
 api.trakt.tv
 archive.is
 archive.org
+arenacraft.fun
+artstation.com
 basicattentiontoken.org
 beszel.dev
 bgp.tools
@@ -36,6 +39,7 @@ cdn2site.com
 cdn32.lol
 cdn4t.xyz
 check-host.net
+coopervision.ru
 cron-job.org
 digital-cdn.net
 firebaseremoteconfigrealtime.googleapis.com
@@ -62,10 +66,13 @@ kpapp.link
 kpdl.link
 liquipedia.net
 llhost.eu
+lolz.live
+lolzteam.net
 m.in-app.io
 m.pushbr.com
 m.soi.lat
 m.staticpop.net
+magnit.help
 media.service-kp.com
 mmoui.com
 mobatek.net
@@ -90,6 +97,7 @@ revouninstaller.com
 smarterplaylists.playlistmachinery.com
 smarttv.zeasn.tv
 smarttvcdn.online
+sponsor.ajay.app
 srvkp.com
 tampermonkey.net
 teleos.club
@@ -105,11 +113,3 @@ wowinterface.com
 wpn.team
 xdaforums.com
 yandexwebcache.org
-sponsor.ajay.app
-ajay.app
-coopervision.ru
-arenacraft.fun
-magnit.help
-artstation.com
-lolzteam.net
-lolz.live
