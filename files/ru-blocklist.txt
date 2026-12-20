@@ -439,6 +439,7 @@ blur.io
 bng.gg
 board.zash.run.place
 boberlogs.top
+bolt.new
 bookstagram.com
 booktracker.org
 boominfo.org
@@ -2119,6 +2120,9 @@ lostfilm.tw
 lostfilm.uno
 lostfilm.win
 lostfilmtv2.site
+lovable.app
+lovable.dev
+lovableproject.com
 lovart.ai
 lowes.com
 lpsnmedia.net
@@ -3239,6 +3243,8 @@ stunnel.org
 suggestqueries.google.com
 summerana.com
 sundanceignite2016.com
+suno.ai
+suno.com
 supercell.com
 supermario.com
 supermario3dworld.com
@@ -3523,6 +3529,8 @@ userscript.zone
 usher.ttvnw.net
 uwu-logs.xyz
 v.vrv.co
+v0.app
+v0.dev
 v16-tiktokcdn-com.akamaized.net
 v2fly.org
 v2ray.com
