@@ -140,6 +140,7 @@ bethesdagamestudios.com
 bethsoft.com
 bh3.com
 bhsr.com
+bhvr.com
 bilibiligame.cn
 bilibiligame.co
 bilibiligame.net
@@ -150,6 +151,9 @@ bioware.com
 biowarestore.com
 bistudio.com
 blackboxgames.com
+blackdesert.com.tw
+blackdesertm.com
+blackdesertonline.com
 blizzard.com
 blizzard.gcdn.cloudn.co.kr
 blizzard.nefficient.co.kr
@@ -180,6 +184,7 @@ brawlstars.cn
 brawlstars.com
 brawlstarsgame.com
 buke999.com
+bungie.net
 bx1k.com
 c.ppy.sh
 cache1-ams1.steamcontent.com
@@ -655,6 +660,7 @@ datarouter.apps.netherrealm.com
 dawngate.com
 dawngatechronicles.com
 dayz.com
+deadbydaylight.com
 deadspacegame.com
 demonware.net
 devforum-uploads.s3.dualstack.us-east-2.amazonaws.com
@@ -667,6 +673,7 @@ dice.se
 dicela.com
 dicela.net
 diddykongracing.com
+digitalext.com
 dinopoloclub.com
 dkr.com
 dl.delivery.mp.microsoft.com
@@ -754,6 +761,7 @@ fab.com
 fabricmc.net
 faceit-cdn.net
 faceit.com
+facepunch.com
 fanatical.com
 fastly-download.epicgames.com
 fastly.cdn.steampipe.steamcontent.com
@@ -999,6 +1007,7 @@ mariokart7.com
 mariokart8.com
 mariosupersluggers.com
 marketing-sections.gog.com
+marvelrivals.com
 masseffect.com
 masseffectarchives.com
 masteroforion.com
@@ -1031,6 +1040,7 @@ mirrorsedge2.com
 mirrorsedge2d.com
 miyoushe.com
 mo.co
+mobilelegends.com
 mobimon.com.tw
 mock-game.dyn.riotcdn.net
 mock-game.secure.dyn.riotcdn.net
@@ -1038,6 +1048,7 @@ modernwarships.com
 modrinth.com
 mojang.com
 molesports.com
+moonton.com
 morefreegame.com
 mszdld.cn
 mszdld.com
@@ -1147,11 +1158,15 @@ origin.com
 origin.tv
 orithegame.com
 osu.ppy.sh
+palworldgame.com
 pandanet-igs.com
 papegames.cn
 papegames.com
 papermc.io
 paragon.com
+pearlabyss.co.kr
+pearlabyss.com
+pearlabyss.net
 personaltrainermath.com
 phira.cn
 pinkcore.com
@@ -1163,6 +1178,7 @@ play4free.com
 playapex.com
 playartifact.com
 playbattlegrounds.com
+playblackdesert.com
 playcool.com
 playgwent.com
 playhearthstone.com
@@ -1312,6 +1328,7 @@ rstatic.net
 rtm.tnt-ea.com
 ru.logon.wowcircle.me
 ruinedking.com
+rustmaps.com
 ruyi.cn
 s.team
 sanguosha.cn
@@ -1563,6 +1580,7 @@ wahlap.net
 wan.com
 wanmei.com
 wanwan4399.com
+warframe.com
 wargaming.com
 wargaming.net
 wariolandshakeit.com
@@ -1668,6 +1686,7 @@ yostarplat.com
 youba.com
 youdao.com
 youdaoads.com
+youngjoygame.com
 yuanshen.com
 yugioh-card.com
 yunxindns.com
