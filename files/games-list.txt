@@ -98,6 +98,7 @@ anticheatexpert.com
 apexlegends.com
 appeeres.com
 arcaea.cn
+arcane.com
 arcraiders.com
 ares.secure.dyn.riotcdn.net
 arma3.com
@@ -115,6 +116,7 @@ avatargarenanow-a.akamaihd.net
 awayoutgame.com
 ayudanintendo.com
 bacon.secure.dyn.riotcdn.net
+bandletale.com
 battle.net
 battlebreakers.com
 battlecare.net
@@ -630,6 +632,7 @@ cloudsync-prod.s3.amazonaws.com
 cncrivals.com
 codm.com
 commandandconquer.com
+competetft.com
 conquerwithcharacter.com
 content.cdp.bethesda.net
 convrgencegame.com
@@ -744,6 +747,7 @@ electronicarts.com
 electronicarts.fr
 embark-studios.com
 embark.games
+emea-competitiveops.com
 end-api.shallow.ink
 end.shallow.ink
 enlisted.net
@@ -865,6 +869,7 @@ heroesofdragonage.com
 heroesofthestorm.com
 heroesports.com
 herogame.com
+hextechmayhem.com
 highmoonstudios.com
 historyofdota.com
 historyofdota.net
@@ -1185,6 +1190,8 @@ playhearthstone.com
 playnintendo.com
 playoverwatch.com
 playparagon.com
+playriftbound.com
+playruneterra.com
 playstation.com
 playstation.net
 playstationnetwork.com
@@ -1256,6 +1263,7 @@ rbxcdn.com
 rbxinfra.net
 rbxlabs.com
 rbxtrk.com
+rdatasrv.net
 reachthefinals.com
 realcybertron.com
 realityscan.com
@@ -1263,22 +1271,30 @@ recommendations-api.gog.com
 renovacionxboxlive.com
 resella.jp
 resellablue.com
+rgmerch.io
 rgpub.io
 riot-client.dyn.riotcdn.net
 riot-client.secure.dyn.riotcdn.net
 riot-games.com
+riot-store.co.kr
 riot.com
 riot.net
+riotcdn.com
 riotcdn.net
+riotesports.com
+riotesportsdata.com
 riotforgegames.com
 riotgames.co.kr
 riotgames.com
 riotgames.info
+riotgames.io
 riotgames.jp
 riotgames.net
 riotgames.tv
+riotgamespatcher-a.akamaihd.net
 riotpin.com
 riotpoints.com
+riotsports.com
 ritoplus.secure.dyn.riotcdn.net
 rmwxgame.com
 ro-blox.com
@@ -1371,6 +1387,7 @@ snk-corp.info
 snkesports.com
 snkplaymore.info
 solidstate.com
+songofnunu.com
 sonyentertainmentnetwork.com
 spearhead.kr
 spectator.ppy.sh
@@ -1473,8 +1490,10 @@ take2games.com
 tanwan.com
 tarkov.com
 tcfmglobal.com
+teamfighttactics.com
 teamneedforspeed.com
 tellmewhygame.com
+tellstones.com
 tencent-gcloud.com
 tencentgames.com
 tencentstart.com
@@ -1487,6 +1506,7 @@ tgpro.top
 tgprocs.net
 thedreadwolfrises.com
 thelegendarystarfy.com
+themageseeker.com
 themisweeps.com
 thesims.com
 thesims3.com
@@ -1563,6 +1583,7 @@ uplaypc-s-ubisoft.cdn.ubionline.com.cn
 us.cdn.blizzard.com
 valorant.dyn.riotcdn.net
 valorant.secure.dyn.riotcdn.net
+valorantesports.com
 valve.net
 valvesoftware.com
 videos-rockstargames-com.akamaized.net
@@ -1611,6 +1632,7 @@ wiiugamepad.com
 wiivc.net
 wildrift.dyn.riotcdn.net
 wildrift.secure.dyn.riotcdn.net
+wildriftesports.com
 winegame.net
 wmsj.cn
 wmsjsteam.com
