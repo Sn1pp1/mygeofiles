@@ -369,6 +369,7 @@ tracker.ilibr.org
 tracker.imgoingto.icu
 tracker.insulaocculta.i2p
 tracker.internetwarriors.net
+tracker.iperson.xyz
 tracker.ipv6tracker.org
 tracker.ipv6tracker.ru
 tracker.ixuexi.click
