@@ -15,8 +15,8 @@
   "DomesticDns": "https://common.dot.dns.yandex.net/dns-query",
   "Geoipurl": "https://github.com/Sn1pp1/mygeofiles/releases/download/latest/geoip.dat",
   "Geositeurl": "https://github.com/Sn1pp1/mygeofiles/releases/download/latest/geosite.dat",
-  "LastUpdated": 1798002151,
-  "GeoipHash": "e712eb0d7df5255a2c6c1790df1236c16edb91f34696550eeb0d7b5ca4a3149c",
+  "LastUpdated": 1798031660,
+  "GeoipHash": "1469ff181d4eef8fb1fe94152cbb5be1ec9c7aa4d2a2908f24a9d854eb10f04a",
   "GeositeHash": "27340f581672e87323189502f44c37311ea630d0455df744a1b81ce0db8212c0",
   "DirectSites": [
     "geosite:private"
@@ -41,7 +41,7 @@
   "isEditable": true,
   "sortOrder": 0,
   "createdAt": 1781536967627,
-  "updatedAt": 1798002151900,
+  "updatedAt": 1798031660346,
   "sourceURL": "https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/INCY/snp.json",
   "updateInterval": 43200
 }
