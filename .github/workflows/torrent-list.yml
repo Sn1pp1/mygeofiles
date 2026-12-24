@@ -40,8 +40,8 @@ jobs:
           VERSION="${LATEST_TAG#v}"
           ARCHIVE="sing-box-${VERSION}-linux-amd64.tar.gz"
 
-          wget -q \
-            "https://github.com/SagerNet/sing-box/releases/download/${LATEST_TAG}/${ARCHIVE}"
+          curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 \
+            "https://github.com/SagerNet/sing-box/releases/download/${LATEST_TAG}/${ARCHIVE}" -o "$ARCHIVE"
 
           tar -xzf "$ARCHIVE"
 
