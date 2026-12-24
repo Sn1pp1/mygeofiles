@@ -114,7 +114,6 @@ git.vulnix.sh
 grifon.info
 h4.trakx.nibba.trade
 hdreactor.org
-hidden.torrentonline.cc
 home.yxgz.club
 ht.therarbg.to
 hub.bugout.link
@@ -371,7 +370,6 @@ tracker.ilibr.org
 tracker.imgoingto.icu
 tracker.insulaocculta.i2p
 tracker.internetwarriors.net
-tracker.iperson.xyz
 tracker.ipv6tracker.org
 tracker.ipv6tracker.ru
 tracker.ixuexi.click
