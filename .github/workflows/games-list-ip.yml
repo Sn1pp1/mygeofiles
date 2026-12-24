@@ -1,0 +1,190 @@
+name: Build games-list-ip
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/games-list-ip.yml'
+      - 'files/add/add-games-list-ip.txt'
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-games-list-ip
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create output directory
+        run: mkdir -p files/srs
+
+      - name: Download latest sing-box binary
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          LATEST_TAG=$(curl -fsSL \
+            https://api.github.com/repos/SagerNet/sing-box/releases/latest \
+            | jq -er '.tag_name')
+
+          VERSION="${LATEST_TAG#v}"
+          ARCHIVE="sing-box-${VERSION}-linux-amd64.tar.gz"
+
+          wget -q \
+            "https://github.com/SagerNet/sing-box/releases/download/${LATEST_TAG}/${ARCHIVE}"
+
+          tar -xzf "$ARCHIVE"
+          sudo install \
+            "sing-box-${VERSION}-linux-amd64/sing-box" \
+            /usr/local/bin/sing-box
+
+          sing-box version
+
+      - name: Validate and normalize IP addresses
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 - <<'PY'
+          import ipaddress
+          from pathlib import Path
+
+          source = Path("files/add/add-games-list-ip.txt")
+          output = Path("files/games-list-ip.txt")
+
+          if not source.is_file():
+              raise SystemExit(f"ERROR: Source file not found: {source}")
+
+          networks = set()
+          invalid = []
+
+          for line_number, raw_line in enumerate(
+              source.read_text(encoding="utf-8-sig").splitlines(), 1
+          ):
+              value = raw_line.split("#", 1)[0].strip()
+              if not value:
+                  continue
+
+              try:
+                  # A plain IP address is treated as a single-host route.
+                  if "/" not in value:
+                      address = ipaddress.ip_address(value)
+                      value = f"{address}/{address.max_prefixlen}"
+
+                  network = ipaddress.ip_network(value, strict=False)
+                  networks.add(network)
+              except ValueError:
+                  invalid.append((line_number, raw_line))
+
+          if invalid:
+              for line_number, value in invalid:
+                  print(f"Invalid entry at line {line_number}: {value}")
+              raise SystemExit("ERROR: Source contains invalid IP addresses or CIDRs.")
+
+          if not networks:
+              raise SystemExit("ERROR: No valid IP addresses found in source file.")
+
+          ordered = sorted(
+              networks,
+              key=lambda network: (
+                  network.version,
+                  int(network.network_address),
+                  network.prefixlen,
+              ),
+          )
+
+          output.write_text(
+              "".join(f"{network}\n" for network in ordered),
+              encoding="utf-8",
+          )
+
+          print(f"Valid unique IP networks: {len(ordered)}")
+          print(output.read_text(encoding="utf-8"))
+          PY
+
+      - name: Convert to SRS format
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          networks = [
+              line.strip()
+              for line in Path("files/games-list-ip.txt").read_text(
+                  encoding="utf-8"
+              ).splitlines()
+              if line.strip()
+          ]
+
+          data = {
+              "version": 1,
+              "rules": [
+                  {
+                      "ip_cidr": networks
+                  }
+              ],
+          }
+
+          Path("/tmp/games-list-ip.json").write_text(
+              json.dumps(data, ensure_ascii=False, indent=2),
+              encoding="utf-8",
+          )
+
+          print(f"IP networks for SRS: {len(networks)}")
+          PY
+
+          sing-box rule-set compile \
+            --output files/srs/games-list-ip.srs \
+            /tmp/games-list-ip.json
+
+          test -s files/srs/games-list-ip.srs
+          echo "SRS compiled successfully."
+
+      - name: Commit and push result
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "games-list-ip Bot"
+          git config user.email "games-list-ip-bot@github.com"
+
+          git add \
+            files/games-list-ip.txt \
+            files/srs/games-list-ip.srs
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+            exit 0
+          fi
+
+          git commit -m "🔄 Update games-list-ip.txt and SRS ($(TZ='Europe/Moscow' date +'%Y-%m-%d %H:%M MSK'))"
+
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Changes pushed successfully."
+              exit 0
+            fi
+
+            echo "Push attempt $i failed."
+            git rebase --abort 2>/dev/null || true
+
+            if [ "$i" -lt 3 ]; then
+              sleep $((RANDOM % 5 + 1))
+            fi
+          done
+
+          echo "ERROR: Unable to push changes."
+          exit 1
