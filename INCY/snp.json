@@ -9,7 +9,7 @@
   "DomesticDNSType": "DoH",
   "DomesticDNSDomain": "https://common.dot.dns.yandex.net/dns-query",
   "DomesticDNSIP": "77.88.8.8",
-  "FakeDNS": true,
+  "FakeDNS": false,
   "DnsHosts": {},
   "RemoteDns": "https://dns.quad9.net/dns-query",
   "DomesticDns": "https://common.dot.dns.yandex.net/dns-query",
