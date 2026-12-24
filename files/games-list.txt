@@ -87,6 +87,8 @@ activisionblizzardmedia.com
 admusicpic.music.126.net
 ads.music.126.net
 akamai.cdn.steampipe.steamcontent.com
+aki-game.com
+aki-game2.com
 alibaba.cdn.steampipe.steamcontent.com
 aligames.com
 amdgaming.com
@@ -101,6 +103,8 @@ arcaea.cn
 arcane.com
 arcraiders.com
 ares.secure.dyn.riotcdn.net
+arknights.com
+arknights.com.cn
 arma3.com
 armaplatform.com
 artstation.com
@@ -870,6 +874,7 @@ heroesofthestorm.com
 heroesports.com
 herogame.com
 hextechmayhem.com
+hgto.cc
 highmoonstudios.com
 historyofdota.com
 historyofdota.net
@@ -884,6 +889,12 @@ huanle.com
 humancoexperience.com
 humblebundle.com
 hutpromos.com
+hycdn.cn
+hycdn.com
+hypergryph.cn
+hypergryph.com
+hypergryph.com.cn
+hypergryph.net
 hyprsense.com
 i3839.com
 iadmat.nosdn.127.net
@@ -931,6 +942,11 @@ kraftonde.com
 ks-foundation.dyn.riotcdn.net
 ks-foundation.secure.dyn.riotcdn.net
 ku25.com
+kurobbs.com
+kurogame.com
+kurogame.xyz
+kurogames-ads.com
+kurogames.com
 kyurem.com
 labycore.cn
 langrenclub.com
@@ -1153,6 +1169,7 @@ nintendowii.com
 notify.ppy.sh
 noxygames.com
 nzsiteres.com
+octavedge.com
 offworldindustries.com
 offworldindustries.net
 op.gg
@@ -1298,6 +1315,7 @@ riotsports.com
 ritoplus.secure.dyn.riotcdn.net
 rmwxgame.com
 ro-blox.com
+ro.com
 roadblocks.com
 roblocks.com
 roblox-api.arkoselabs.com
@@ -1378,6 +1396,8 @@ simcity.com
 skate2.com
 sketchfab.com
 skinswap.com
+skland.com
+skland.net
 skydweller.cn
 skylanders.com
 sl916.com
@@ -1488,6 +1508,12 @@ swtor.net
 syxlgame.com
 take2games.com
 tanwan.com
+tapapks.com
+tapimg.com
+tapimg.net
+taptap.cn
+taptap.com
+taptapdada.com
 tarkov.com
 tcfmglobal.com
 teamfighttactics.com
@@ -1651,6 +1677,7 @@ wotblitz.com
 wowsblitz.com
 wplace.live
 wtmobile.com
+wutheringwaves.cn
 xbox.co
 xbox.com
 xbox.eu
@@ -1671,9 +1698,13 @@ xboxplayanywhere.com
 xboxservices.com
 xboxstudios.com
 xbx.lv
+xd.cn
+xd.com
+xdcdn.net
 xdsummit.com
 xenoblade.com
 xhlsgs.com
+xindong.com
 xinwuji.com
 xishanju.com
 xn--mts47c3w9b1qr.cn
