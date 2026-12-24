@@ -17,7 +17,7 @@
   "Geositeurl": "https://cdn.jsdelivr.net/gh/Sn1pp1/mygeofiles@dat-files/geosite.dat",
   "LastUpdated": 1798152339,
   "GeoipHash": "9e4d0bc14c3668dfc88fad51357597981dd35ff2719511580a3f121d33c29673",
-  "GeositeHash": "1ec9b959a9d5c82aba458480c765d9eae51549dccef1b4d7abe14168e4c031ba",
+  "GeositeHash": "f0b70b982ed70f6a3d8283d4503e5f6e9256efc038db2f2b83ea7becf50a910c",
   "DirectSites": [
     "geosite:private"
   ],
