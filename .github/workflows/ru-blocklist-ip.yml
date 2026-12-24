@@ -81,39 +81,41 @@ jobs:
             TOTAL_BEFORE=$((TOTAL_BEFORE + COUNT))
           done
 
-          awk '
-            {
-              gsub(/\r/, "")
-              sub(/^[[:space:]]+/, "")
-              sub(/[[:space:]]+$/, "")
-            }
-            /^[[:space:]]*$/ || /^[[:space:]]*#/ { next }
-            {
-              sub(/#.*$/, "")
-              sub(/[[:space:]]+$/, "")
+          python3 - <<'PY'
+          import ipaddress
+          from pathlib import Path
 
-              if ($0 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\/[0-9]+$/) {
-                split($0, p, "[./]")
-                if (p[5] >= 0 && p[5] <= 32) {
-                  print $0
-                  next
-                }
-              }
+          networks = set()
 
-              if ($0 ~ /^([0-9a-fA-F:]+)\/[0-9]+$/) {
-                split($0, p, "/")
-                if (p[2] >= 0 && p[2] <= 128) {
-                  print tolower($0)
-                  next
-                }
-              }
+          for raw_line in Path("$TEMP_FILE").read_text(encoding="utf-8").splitlines():
+              value = raw_line.split("#", 1)[0].strip()
+              if not value:
+                  continue
+              try:
+                  if "/" not in value:
+                      address = ipaddress.ip_address(value)
+                      value = f"{address}/{address.max_prefixlen}"
+                  networks.add(ipaddress.ip_network(value, strict=False))
+              except ValueError:
+                  continue
 
-              if ($0 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/) {
-                print $0 "/32"
-                next
-              }
-            }
-          ' "$TEMP_FILE" | LC_ALL=C sort -u > files/ru-blocklist-ip.txt
+          ordered = sorted(
+              networks,
+              key=lambda network: (
+                  network.version,
+                  int(network.network_address),
+                  network.prefixlen,
+              ),
+          )
+
+          if not ordered:
+              raise SystemExit("ERROR: No valid IP networks found.")
+
+          Path("files/ru-blocklist-ip.txt").write_text(
+              "".join(f"{network}\n" for network in ordered),
+              encoding="utf-8",
+          )
+          PY
 
           if [ ! -s files/ru-blocklist-ip.txt ]; then
             echo "❌ Error: File is empty"
