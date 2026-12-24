@@ -74,11 +74,17 @@ jobs:
 
           declare -A GEOSITE=(
             ["private"]="https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geosite/private.srs"
+            ["direct-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/direct-list.txt"
+            ["ru-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-list.txt"
             ["ru-blocklist"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-blocklist.txt"
+            ["games-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/games-list.txt"
+            ["torrent-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/torrent-list.txt"
           )
           declare -A GEOIP=(
             ["private-ip"]="https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geoip/private.srs"
+            ["ru-list-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-list-ip.txt"
             ["ru-blocklist-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-blocklist-ip.txt"
+            ["games-list-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/games-list-ip.txt"
           )
 
           cat << 'EOF' > parser.py
