@@ -22,4 +22,16 @@ https://github.com/Sn1pp1/mygeofiles/releases/download/latest/geosite.dat
 https://github.com/Sn1pp1/mygeofiles/releases/download/latest/geoip.dat
 ```
 
+### jsDelivr CDN (альтернативные ссылки)
+
+**📥 geosite.dat**
+```text
+https://cdn.jsdelivr.net/gh/Sn1pp1/mygeofiles@dat-files/geosite.dat
+```
+
+**📥 geoip.dat**
+```text
+https://cdn.jsdelivr.net/gh/Sn1pp1/mygeofiles@dat-files/geoip.dat
+```
+
 ---
