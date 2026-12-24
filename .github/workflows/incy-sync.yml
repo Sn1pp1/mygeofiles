@@ -7,10 +7,14 @@ on:
       - completed
   workflow_dispatch:
 
+concurrency:
+  group: incy-config-sync-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   sync-config:
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     
     steps:
       - name: Checkout repository
@@ -91,15 +95,18 @@ jobs:
           if ! git diff-index --quiet HEAD; then
             git commit -m "🔄 Update INCY config ($(TZ='Europe/Moscow' date +'%Y-%m-%d %H:%M MSK'))"
             
-            # Надежный push с retry и rebase
+            # Повторяем pull --rebase и push; при исчерпании попыток завершаем workflow ошибкой.
             for i in 1 2 3; do
-              if git push origin main; then
+              if git pull --rebase origin main && git push origin HEAD:main; then
                 echo "📤 Изменения успешно отправлены в репозиторий!"
                 break
-              else
-                echo "⚠️ Ошибка push, попытка $i/3. Делаем rebase и пробуем снова..."
-                sleep $((RANDOM % 5 + 1))
-                git pull --rebase origin main
+              fi
+              echo "⚠️ Ошибка публикации, попытка $i/3."
+              git rebase --abort 2>/dev/null || true
+              if [ "$i" -lt 3 ]; then sleep $((RANDOM % 5 + 1)); fi
+              if [ "$i" -eq 3 ]; then
+                echo "❌ Не удалось отправить INCY config после 3 попыток."
+                exit 1
               fi
             done
           else
