@@ -10,6 +10,10 @@ on:
       - '.github/workflows/ru-blocklist-ip.yml'
       - 'files/add/add-blocklist-ip.txt'
 
+concurrency:
+  group: ru-blocklist-ip-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -74,7 +78,7 @@ jobs:
               END { print c+0 }
             ' 2>/dev/null) || COUNT=0
 
-            curl -fsL --connect-timeout 10 --max-time 30 "$url" >> "$TEMP_FILE" 2>/dev/null || true
+            curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 90 "$url" >> "$TEMP_FILE"
             echo "" >> "$TEMP_FILE"
 
             printf "  %-40s %6s\n" "$SHORT_NAME..." "$COUNT"
@@ -147,17 +151,21 @@ jobs:
           git config user.name "ru-blocklist-ip Bot"
           git config user.email "ru-blocklist-ip-bot@github.com"
 
-          git pull --rebase origin main 2>/dev/null || true
-
+  
           git add files/ru-blocklist-ip.txt files/srs/ru-blocklist-ip.srs
 
           if ! git diff --staged --quiet; then
             git commit -m "🔄 Update ru-blocklist-ip.txt and SRS ($(TZ='Europe/Moscow' date +'%Y-%m-%d %H:%M MSK'))"
 
             for i in 1 2 3; do
-              git push && break || {
-                sleep $((RANDOM % 5 + 1))
-                git pull --rebase origin main
-              }
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                echo "Changes pushed successfully."
+                exit 0
+              fi
+              echo "Push attempt $i/3 failed."
+              git rebase --abort 2>/dev/null || true
+              if [ "$i" -lt 3 ]; then sleep $((RANDOM % 5 + 1)); fi
             done
+            echo "ERROR: Unable to push changes after 3 attempts."
+            exit 1
           fi
