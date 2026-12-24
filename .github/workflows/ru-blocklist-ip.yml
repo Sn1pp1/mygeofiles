@@ -81,13 +81,14 @@ jobs:
             TOTAL_BEFORE=$((TOTAL_BEFORE + COUNT))
           done
 
-          python3 - <<'PY'
+          python3 - "$TEMP_FILE" <<'PY'
           import ipaddress
+          import sys
           from pathlib import Path
 
           networks = set()
 
-          for raw_line in Path("$TEMP_FILE").read_text(encoding="utf-8").splitlines():
+          for raw_line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
               value = raw_line.split("#", 1)[0].strip()
               if not value:
                   continue
