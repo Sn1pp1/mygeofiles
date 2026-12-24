@@ -24,6 +24,12 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
+    - name: Set up Go (sing-box fallback)
+      uses: actions/setup-go@v5
+      with:
+        go-version: 'stable'
+        cache: false
+
     - name: Create output directory
       run: mkdir -p files/srs
 
@@ -35,10 +41,14 @@ jobs:
         SING_BOX_VERSION="${LATEST_TAG#v}"
         if [[ ! "$SING_BOX_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then echo "Invalid sing-box version: $LATEST_TAG"; exit 1; fi
         ARCHIVE="sing-box-${SING_BOX_VERSION}-linux-amd64.tar.gz"
-        curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 "https://github.com/SagerNet/sing-box/releases/download/v${SING_BOX_VERSION}/${ARCHIVE}" -o "$ARCHIVE"
-        tar -xzf "$ARCHIVE"
-        sudo mv "sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" /usr/local/bin/
-        chmod +x /usr/local/bin/sing-box
+        if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 "https://github.com/SagerNet/sing-box/releases/download/v${SING_BOX_VERSION}/${ARCHIVE}" -o "$ARCHIVE"; then
+          tar -xzf "$ARCHIVE"
+          sudo install "sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" /usr/local/bin/sing-box
+        else
+          echo "⚠️ Release archive unavailable; building sing-box from source."
+          go install "github.com/SagerNet/sing-box/cmd/sing-box@v${SING_BOX_VERSION}"
+          sudo install "$(go env GOPATH)/bin/sing-box" /usr/local/bin/sing-box
+        fi
         sing-box version
 
     - name: Download & Process Sources
