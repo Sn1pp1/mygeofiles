@@ -30,9 +30,27 @@ jobs:
           cache: true
 
       - name: Get latest sing-box version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          LATEST_VERSION=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest | jq -r '.tag_name' | sed 's/^v//')
-          echo "SING_BOX_VERSION=$LATEST_VERSION" >> $GITHUB_ENV
+          set -euo pipefail
+          RELEASE_JSON=$(curl --fail --silent --show-error --location --retry 3 --retry-delay 2 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -H "User-Agent: Sn1pp1-mygeofiles" \
+            https://api.github.com/repos/SagerNet/sing-box/releases/latest)
+
+          LATEST_TAG=$(jq -er '.tag_name | select(type == "string" and length > 1)' <<< "$RELEASE_JSON")
+          SING_BOX_VERSION="${LATEST_TAG#v}"
+
+          if [[ ! "$SING_BOX_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "❌ Invalid sing-box release tag: $LATEST_TAG"
+            exit 1
+          fi
+
+          echo "SING_BOX_VERSION=$SING_BOX_VERSION" >> "$GITHUB_ENV"
+          echo "✅ Latest sing-box version: $SING_BOX_VERSION"
 
       - name: Install sing-box
         run: |
