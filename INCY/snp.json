@@ -19,14 +19,20 @@
   "GeoipHash": "9e4d0bc14c3668dfc88fad51357597981dd35ff2719511580a3f121d33c29673",
   "GeositeHash": "f0b70b982ed70f6a3d8283d4503e5f6e9256efc038db2f2b83ea7becf50a910c",
   "DirectSites": [
-    "geosite:private"
+    "geosite:private",
+    "geosite:direct-list",
+    "geosite:torrent-list",
+    "geosite:games-list",
+    "geosite:ru-list"
   ],
   "ProxySites": [
     "geosite:ru-blocklist"
   ],
   "BlockSites": [],
   "DirectIp": [
-    "geoip:private-ip"
+    "geoip:private-ip",
+    "geoip:games-list-ip",
+    "geoip:ru-list-ip"
   ],
   "ProxyIp": [
     "geoip:ru-blocklist-ip"
