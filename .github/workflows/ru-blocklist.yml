@@ -10,6 +10,10 @@ on:
   schedule:
     - cron: '0 */6 * * *'
 
+concurrency:
+  group: ru-blocklist-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,10 +29,15 @@ jobs:
 
     - name: Download latest sing-box binary
       run: |
-        LATEST_TAG=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest | jq -r '.tag_name')
-        wget -q "https://github.com/SagerNet/sing-box/releases/download/${LATEST_TAG}/sing-box-${LATEST_TAG#v}-linux-amd64.tar.gz"
-        tar -xzf "sing-box-${LATEST_TAG#v}-linux-amd64.tar.gz"
-        sudo mv "sing-box-${LATEST_TAG#v}-linux-amd64/sing-box" /usr/local/bin/
+        set -euo pipefail
+RELEASE_JSON=$(curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 60 https://api.github.com/repos/SagerNet/sing-box/releases/latest)
+LATEST_TAG=$(jq -er '.tag_name | select(type == "string" and length > 1)' <<< "$RELEASE_JSON")
+SING_BOX_VERSION="${LATEST_TAG#v}"
+if [[ ! "$SING_BOX_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then echo "Invalid sing-box version: $LATEST_TAG"; exit 1; fi
+        ARCHIVE="sing-box-${SING_BOX_VERSION}-linux-amd64.tar.gz"
+        curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 "https://github.com/SagerNet/sing-box/releases/download/v${SING_BOX_VERSION}/${ARCHIVE}" -o "$ARCHIVE"
+        tar -xzf "$ARCHIVE"
+        sudo mv "sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" /usr/local/bin/
         chmod +x /usr/local/bin/sing-box
         sing-box version
 
@@ -112,7 +121,7 @@ jobs:
             END { print c+0 }
           ' 2>/dev/null) || COUNT=0
 
-          curl -fsSL --retry 3 --max-time 30 "$URL" >> "$TEMP_RAW" 2>/dev/null || true
+          curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 90 "$URL" >> "$TEMP_RAW"
           echo "" >> "$TEMP_RAW"
           printf "  %-40s %6s\n" "$SHORT_NAME..." "$COUNT"
           TOTAL_BEFORE=$((TOTAL_BEFORE + COUNT))
@@ -151,9 +160,18 @@ jobs:
       run: |
         git config user.name "ru-blocklist Bot"
         git config user.email "ru-blocklist-bot@github.com"
-        git pull --rebase origin main 2>/dev/null || true
         git add files/ru-blocklist.txt files/srs/ru-blocklist.srs
         if ! git diff --staged --quiet; then
           git commit -m "🔄 Update ru-blocklist.txt and SRS ($(TZ='Europe/Moscow' date +'%Y-%m-%d %H:%M MSK'))"
-          for i in 1 2 3; do git push && break || { sleep $((RANDOM % 5 + 1)); git pull --rebase origin main; }; done
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Changes pushed successfully."
+              exit 0
+            fi
+            echo "Push attempt $i/3 failed."
+            git rebase --abort 2>/dev/null || true
+            if [ "$i" -lt 3 ]; then sleep $((RANDOM % 5 + 1)); fi
+          done
+          echo "ERROR: Unable to push changes after 3 attempts."
+          exit 1
         fi
