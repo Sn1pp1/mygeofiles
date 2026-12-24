@@ -10,6 +10,10 @@ env:
   DOMAIN_LIST_VER: "latest"
   GEOIP_VER: "latest"
 
+concurrency:
+  group: build-mygeofiles-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,7 +31,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: 'stable'
-          cache: true
+          cache: false
 
       - name: Get latest sing-box version
         env:
@@ -130,10 +134,13 @@ jobs:
               if not os.path.exists('temp.json'): sys.exit(0)
               with open('temp.json', 'r', encoding='utf-8') as f: data = json.load(f)
               results = list(set(filter(None, extract(data, target))))
-              if results:
-                  with open(f'data/{target}/{filename}', 'w', encoding='utf-8') as f_out:
-                      f_out.write('\n'.join(results) + '\n')
-          except Exception: pass
+              if not results:
+                  raise ValueError(f"No entries extracted for {target}/{filename}")
+              with open(f'data/{target}/{filename}', 'w', encoding='utf-8') as f_out:
+                  f_out.write('\n'.join(results) + '\n')
+          except Exception as exc:
+              print(f"Parser failed for {target}/{filename}: {exc}", file=sys.stderr)
+              raise
           EOF
 
           process_categories() {
@@ -153,19 +160,38 @@ jobs:
                 mv "temp_file" "temp.json"
                 python3 parser.py "$target" "$name" || failed=$((failed + 1))
               fi
+              if [ ! -s "$output_path" ]; then
+                echo "❌ Empty category output: $target/$name"
+                failed=$((failed + 1))
+              fi
               rm -f temp.json temp_file 2>/dev/null || true
             done
             return $failed
           }
 
-          process_categories "geosite" GEOSITE || true
-          process_categories "geoip" GEOIP || true
+          if ! process_categories "geosite" GEOSITE; then
+            echo "❌ One or more geosite sources failed; refusing to publish incomplete data."
+            exit 1
+          fi
+          if ! process_categories "geoip" GEOIP; then
+            echo "❌ One or more geoip sources failed; refusing to publish incomplete data."
+            exit 1
+          fi
 
       - name: Validate and Cleanup
         run: |
-          find data -type f -empty -delete
-          [ -z "$(ls -A data/geosite 2>/dev/null)" ] && { echo "❌ Error: No geosite data"; exit 1; }
-          echo "✅ Prepared $(ls -1 data/geosite 2>/dev/null | wc -l) geosite and $(ls -1 data/geoip 2>/dev/null | wc -l) geoip categories"
+          REQUIRED_GEOSITE=(private direct-list ru-list ru-blocklist games-list torrent-list)
+          REQUIRED_GEOIP=(private-ip ru-list-ip ru-blocklist-ip games-list-ip)
+
+          for name in "${REQUIRED_GEOSITE[@]}"; do
+            [ -s "data/geosite/$name" ] || { echo "❌ Missing or empty geosite category: $name"; exit 1; }
+          done
+          for name in "${REQUIRED_GEOIP[@]}"; do
+            [ -s "data/geoip/$name" ] || { echo "❌ Missing or empty geoip category: $name"; exit 1; }
+          done
+
+          echo "✅ All required categories are present."
+          echo "✅ Prepared $(ls -1 data/geosite | wc -l) geosite and $(ls -1 data/geoip | wc -l) geoip categories"
 
       - name: Clean and Normalize Domains
         run: |
@@ -289,7 +315,7 @@ jobs:
           git switch --orphan dat-files
           git rm -r --cached . >/dev/null 2>&1 || true
           git add -f geosite.dat geoip.dat geosite.dat.sha256 geoip.dat.sha256
-          git commit -m "🔄 Update dat files [Build #${{ github.run_number }}] - $(TZ=Europe/Moscow date '+%H:%M MSK')" || true
+          git commit -m "🔄 Update dat files [Build #${{ github.run_number }}] - $(TZ=Europe/Moscow date '+%H:%M MSK')"
           git push origin dat-files --force
 
       - name: Create Release
