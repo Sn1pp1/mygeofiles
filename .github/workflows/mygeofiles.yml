@@ -2,8 +2,12 @@ name: Build mygeofiles
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '30 */6 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mygeofiles.yml'
 
 env:
   MAX_ARTIFACT_SIZE_MB: 50
