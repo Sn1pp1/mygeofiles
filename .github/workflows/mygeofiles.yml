@@ -115,23 +115,41 @@ jobs:
 
           cat << 'EOF' > parser.py
           import json, sys, os, re
+          def as_list(value):
+              if isinstance(value, str):
+                  return [value]
+              if isinstance(value, list):
+                  return value
+              return []
+
           def extract(obj, target_type):
               res = []
               if isinstance(obj, dict):
                   for k, v in obj.items():
                       if target_type == 'geosite':
-                          if k in ['domain_suffix', 'domain']: res.extend(v)
-                          elif k == 'domain_keyword': res.extend(['keyword:' + x for x in v])
+                          if k in ['domain_suffix', 'domain']:
+                              res.extend(x for x in as_list(v) if isinstance(x, str))
+                          elif k == 'domain_keyword':
+                              res.extend('keyword:' + x for x in as_list(v) if isinstance(x, str))
                           elif k == 'domain_regex':
-                              for r in v:
-                                  try: re.compile(r); res.append('regexp:' + r)
-                                  except: continue
-                          else: res.extend(extract(v, target_type))
+                              for pattern in as_list(v):
+                                  if not isinstance(pattern, str):
+                                      continue
+                                  try:
+                                      re.compile(pattern)
+                                      res.append('regexp:' + pattern)
+                                  except re.error:
+                                      continue
+                          else:
+                              res.extend(extract(v, target_type))
                       elif target_type == 'geoip':
-                          if k == 'ip_cidr': res.extend(v)
-                          else: res.extend(extract(v, target_type))
+                          if k == 'ip_cidr':
+                              res.extend(x for x in as_list(v) if isinstance(x, str))
+                          else:
+                              res.extend(extract(v, target_type))
               elif isinstance(obj, list):
-                  for item in obj: res.extend(extract(item, target_type))
+                  for item in obj:
+                      res.extend(extract(item, target_type))
               return res
           try:
               target, filename = sys.argv[1], sys.argv[2]
