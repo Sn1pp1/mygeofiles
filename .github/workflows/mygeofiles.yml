@@ -176,7 +176,7 @@ jobs:
               if [[ "$url" == *.srs ]]; then
                 sing-box rule-set decompile "temp_file" -o "temp.json" 2>&1 || { failed=$((failed + 1)); continue; }
                 python3 parser.py "$target" "$name" || failed=$((failed + 1))
-              elif [[ "$ext" == "txt" || "$ext" == "lst" ]]; then
+              elif [[ "$ext" == "txt" || "$ext" == "lst" || ( "$target" == "geosite" && "$name" == "private" ) ]]; then
                 grep -v '^#' "temp_file" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' > "$output_path" || true
               else
                 mv "temp_file" "temp.json"
