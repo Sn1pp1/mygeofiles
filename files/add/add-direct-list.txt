@@ -68,3 +68,5 @@ time.windows.com
 pool.ntp.org
 ntp.ubuntu.com
 3gppnetwork.org
+ads.twitch.tv
+playlist.ttvnw.net
