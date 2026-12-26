@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
 
     steps:
       - name: Checkout repository
@@ -39,9 +41,11 @@ jobs:
         run: |
           set -euo pipefail
 
-          LATEST_TAG=$(curl -fsSL \
-            https://api.github.com/repos/SagerNet/sing-box/releases/latest \
-            | jq -er '.tag_name')
+          RELEASE_JSON=$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 60 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/SagerNet/sing-box/releases/latest)
+          LATEST_TAG=$(jq -er '.tag_name | select(type == "string" and length > 1)' <<< "$RELEASE_JSON")
 
           VERSION="${LATEST_TAG#v}"
           if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then echo "Invalid sing-box version: $LATEST_TAG"; exit 1; fi
