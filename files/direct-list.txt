@@ -1,4 +1,5 @@
 3gppnetwork.org
+ads.twitch.tv
 alt1-mtalk.google.com
 alt2-mtalk.google.com
 alt3-mtalk.google.com
@@ -33,6 +34,7 @@ mtalk.google.com
 mtalk4.google.com
 notify.windows.com
 ntp.ubuntu.com
+playlist.ttvnw.net
 pool.ntp.org
 push.apple.com
 push.hicloud.com
