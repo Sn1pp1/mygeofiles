@@ -67,7 +67,7 @@ jobs:
               jq -r --arg repo "$repo_label" '
                 .workflow_runs
                 | sort_by(.name)
-                | group_by(.name)[]
+                | group_by(.workflow_id)[]
                 | max_by(.created_at)
                 | [
                     $repo,
@@ -97,9 +97,12 @@ jobs:
               local file="$2"
               local rows
               rows="$(jq -r --arg repo "$repo_label" '
-                [.workflow_runs[]
+                [.workflow_runs
+                 | sort_by(.workflow_id)
+                 | group_by(.workflow_id)[]
+                 | max_by(.created_at)
                  | select(.status != "completed" or .conclusion != "success")]
-                | sort_by(.created_at) | reverse | .[:20][]
+                | sort_by(.created_at) | reverse | .[]
                 | "| " + $repo + " | " + .name + " | [#" + (.run_number|tostring) + "](" + .html_url + ") | "
                   + (if .status != "completed" then "🟡 " + .status else "❌ " + (.conclusion // "unknown") end) + " |"
               ' "$file")"
