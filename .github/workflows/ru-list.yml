@@ -176,18 +176,31 @@ jobs:
             }
             print tolower($0)
           }
-        ' "$TEMP_RAW" | LC_ALL=C sort -u > files/ru-list.txt
+        ' "$TEMP_RAW" | LC_ALL=C sort -u > "$TEMP_CLEAN"
 
-        if [ ! -s files/ru-list.txt ]; then echo "❌ Error: File is empty"; exit 1; fi
+        if [ ! -s "$TEMP_CLEAN" ]; then echo "❌ Error: normalized output is empty; refusing to publish."; exit 1; fi
         
-        AFTER_DEDUP=$(wc -l < files/ru-list.txt | tr -d ' ')
+        AFTER_DEDUP=$(wc -l < "$TEMP_CLEAN" | tr -d ' ')
+        if [ "$AFTER_DEDUP" -lt 2000 ]; then
+          echo "❌ Suspiciously small result ($AFTER_DEDUP domains; minimum 2000); refusing to publish."
+          exit 1
+        fi
+        mv "$TEMP_CLEAN" files/ru-list.txt
         echo "✅ Total domains: $AFTER_DEDUP"
 
     - name: Convert to SRS format
       run: |
-        domains=$(grep -v '^$' files/ru-list.txt | jq -R -s 'split("\n") | map(select(length > 0))')
-        echo "{\"version\":1,\"rules\":[{\"domain_suffix\":$domains}]}" | jq '.' > /tmp/ru-list.json
-        sing-box rule-set compile --output files/srs/ru-list.srs /tmp/ru-list.json
+        set -euo pipefail
+        domains=$(jq -R -s 'split("\n") | map(select(length > 0))' < files/ru-list.txt)
+        DOMAIN_COUNT=$(jq 'length' <<< "$domains")
+        if [ "$DOMAIN_COUNT" -lt 2000 ]; then
+          echo "❌ Refusing to compile suspiciously small domain list: $DOMAIN_COUNT"
+          exit 1
+        fi
+        jq -n --argjson domains "$domains" '{version:1,rules:[{domain_suffix:$domains}]}' > "$RUNNER_TEMP/ru-list.json"
+        sing-box rule-set compile --output "$RUNNER_TEMP/ru-list.srs" "$RUNNER_TEMP/ru-list.json"
+        test -s "$RUNNER_TEMP/ru-list.srs"
+        install -m 0644 "$RUNNER_TEMP/ru-list.srs" files/srs/ru-list.srs
 
     - name: Commit and push result
       run: |
