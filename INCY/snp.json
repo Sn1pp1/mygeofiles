@@ -1,7 +1,5 @@
 {
   "Name": "snp",
-  "description": "",
-  "type": "GLOBAL",
   "GlobalProxy": "true",
   "RemoteDNSType": "DoH",
   "RemoteDNSDomain": "https://freedns.controld.com/p0",
@@ -40,11 +38,6 @@
   "RouteOrder": "block-proxy-direct",
   "bypassPrivateIPs": true,
   "bypassLocalDNS": true,
-  "isDefault": false,
-  "isEditable": true,
-  "sortOrder": 0,
-  "createdAt": 1781536967627,
-  "updatedAt": 1798440360000,
   "sourceURL": "https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/INCY/snp.json",
   "updateInterval": 43200
 }
