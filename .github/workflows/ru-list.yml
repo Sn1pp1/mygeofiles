@@ -215,6 +215,18 @@ jobs:
           echo "❌ Suspiciously small result ($AFTER_DEDUP domains; minimum 2000); refusing to publish."
           exit 1
         fi
+        if [ -s "files/ru-list.txt" ]; then
+          OLD_COUNT=$(wc -l < "files/ru-list.txt" | tr -d ' ')
+          ADDED_COUNT=$(comm -13 <(LC_ALL=C sort -u "files/ru-list.txt") <(LC_ALL=C sort -u "$TEMP_CLEAN") | wc -l | tr -d ' ')
+          REMOVED_COUNT=$(comm -23 <(LC_ALL=C sort -u "files/ru-list.txt") <(LC_ALL=C sort -u "$TEMP_CLEAN") | wc -l | tr -d ' ')
+          echo "📊 Change vs previous build: +$ADDED_COUNT added, -$REMOVED_COUNT removed (previous total: $OLD_COUNT)"
+          if [ "$OLD_COUNT" -ge 1000 ] && [ "$REMOVED_COUNT" -gt $((OLD_COUNT / 2)) ]; then
+            echo "❌ More than 50% of the previous domains disappeared; refusing to publish."
+            exit 1
+          fi
+        else
+          echo "ℹ️ No previous output available; initializing comparison baseline."
+        fi
         mv "$TEMP_CLEAN" files/ru-list.txt
         echo "✅ Total domains: $AFTER_DEDUP"
 
