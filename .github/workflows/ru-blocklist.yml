@@ -218,7 +218,9 @@ jobs:
       run: |
         git config user.name "ru-blocklist Bot"
         git config user.email "ru-blocklist-bot@github.com"
-        git add files/ru-blocklist.txt files/srs/ru-blocklist.srs
+        mkdir -p files/source-stats
+        install -m 0644 "$RUNNER_TEMP/ru-blocklist-source-stats.tsv" "files/source-stats/ru-blocklist.tsv"
+        git add files/ru-blocklist.txt files/srs/ru-blocklist.srs "files/source-stats/ru-blocklist.tsv"
         if ! git diff --staged --quiet; then
           git commit -m "🔄 Update ru-blocklist.txt and SRS ($(TZ='Europe/Moscow' date +'%Y-%m-%d %H:%M MSK'))"
           for i in 1 2 3; do
