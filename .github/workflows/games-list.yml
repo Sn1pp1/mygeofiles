@@ -104,68 +104,103 @@ jobs:
           "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/aligames.list"
         )
 
-        TEMP_RAW=$(mktemp)
-        TEMP_CLEAN=$(mktemp)
-        trap "rm -f $TEMP_RAW $TEMP_CLEAN" EXIT
+        TEMP_DIR=$(mktemp -d)
+        trap 'rm -rf "$TEMP_DIR"' EXIT
+        TEMP_RAW="$TEMP_DIR/all-sources.txt"
+        TEMP_CLEAN="$TEMP_DIR/games-list.txt"
+        SOURCE_FILE="$TEMP_DIR/source.txt"
+        : > "$TEMP_RAW"
+
+        cat > "$TEMP_DIR/normalize.awk" <<'AWK'
+        { gsub(/\r/, ""); sub(/^[[:space:]]+/, ""); sub(/[[:space:]]+$/, "") }
+        /^[[:space:]]*$/ || /^[[:space:]]*#/ || /^regexp:/ || /^include:/ { next }
+        {
+          sub(/^\+\./, ""); sub(/^domain:/, ""); sub(/^keyword:/, "")
+          sub(/^full:/, ""); sub(/^host:/, ""); sub(/^suffix:/, "")
+          sub(/^root:/, ""); sub(/^\./, ""); sub(/^DOMAIN,/, ""); sub(/^DOMAIN-SUFFIX,/, "")
+          sub(/^DOMAIN-KEYWORD,/, ""); sub(/^GEOSITE,/, ""); sub(/^\*\./, "")
+          sub(/\.$/, ""); sub(/@.*$/, ""); sub(/[[:space:]].*$/, "")
+          if ($0 == "" || $0 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ || $0 ~ /:/ || $0 ~ /\.\./ || length($0) > 253 || $0 ~ /[^a-zA-Z0-9._-]/) next
+          if ($0 !~ /\./) {
+            if ($0 != "ru" && $0 != "su" && $0 != "by" && $0 != "moscow" && $0 != "local" && $0 != "lan" && $0 != "localhost" && $0 != "internal" && $0 != "localdomain" && $0 != "example" && $0 != "invalid" && $0 != "test" && $0 !~ /^xn--/) next
+          }
+          print tolower($0)
+        }
+        AWK
 
         TOTAL_BEFORE=0
-
+        SOURCE_INDEX=0
         for URL in "${SOURCES[@]}"; do
-          SHORT_NAME=$(echo "$URL" | sed 's|.*/\([^/]*/[^/]*\)$|\1|' | cut -c1-40)
+          SOURCE_INDEX=$((SOURCE_INDEX + 1))
+          SHORT_NAME="${URL##*/}"
+          echo "[$SOURCE_INDEX/${#SOURCES[@]}] Downloading $SHORT_NAME"
 
-          COUNT=$(curl -fsSL --retry 3 --max-time 30 "$URL" 2>/dev/null | awk '
-            { gsub(/\r/, ""); sub(/^[[:space:]]+/, ""); sub(/[[:space:]]+$/, "") }
-            /^[[:space:]]*$/ || /^[[:space:]]*#/ || /^regexp:/ || /^include:/ { next }
-            {
-              sub(/^\+\./, ""); sub(/^domain:/, ""); sub(/^keyword:/, "")
-              sub(/^full:/, ""); sub(/^host:/, ""); sub(/^suffix:/, "")
-              sub(/^root:/, ""); sub(/^\./, ""); sub(/^DOMAIN,/, ""); sub(/^DOMAIN-SUFFIX,/, "")
-              sub(/^DOMAIN-KEYWORD,/, ""); sub(/^GEOSITE,/, ""); sub(/^\*\./, "")
-              sub(/\.$/, "")
-              sub(/@.*$/, ""); sub(/[[:space:]].*$/, "")
-              if ($0 == "" || $0 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ || $0 ~ /:/ || $0 ~ /\.\./ || length($0) > 253 || $0 ~ /[^a-zA-Z0-9._-]/) next
-              if ($0 !~ /\./) {
-                if ($0 != "ru" && $0 != "su" && $0 != "by" && $0 != "moscow" && $0 != "local" && $0 != "lan" && $0 != "localhost" && $0 != "internal" && $0 != "localdomain" && $0 != "example" && $0 != "invalid" && $0 != "test" && $0 !~ /^xn--/) next
-              }
-              c++
-            }
-            END { print c+0 }
-          ' 2>/dev/null) || COUNT=0
+          # curl performs retries for transient HTTP/network failures; the outer loop
+          # also protects against a failed or empty response after curl's retry window.
+          DOWNLOADED=0
+          for ATTEMPT in 1 2 3; do
+            rm -f "$SOURCE_FILE"
+            if curl --fail --location --silent --show-error \
+              --retry 5 --retry-all-errors --retry-delay 3 --retry-max-time 180 \
+              --connect-timeout 20 --max-time 120 \
+              --user-agent "Sn1pp1-mygeofiles-github-actions" \
+              "$URL" -o "$SOURCE_FILE" && [ -s "$SOURCE_FILE" ]; then
+              DOWNLOADED=1
+              break
+            fi
+            echo "⚠️ Attempt $ATTEMPT/3 failed for $SHORT_NAME; waiting before retry."
+            sleep $((ATTEMPT * 5))
+          done
 
-          curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 90 "$URL" >> "$TEMP_RAW"
-          echo "" >> "$TEMP_RAW"
-          printf "  %-40s %6s\n" "$SHORT_NAME..." "$COUNT"
+          if [ "$DOWNLOADED" -ne 1 ]; then
+            echo "❌ Source unavailable or empty after retries: $URL"
+            exit 1
+          fi
+
+          COUNT=$(awk -f "$TEMP_DIR/normalize.awk" "$SOURCE_FILE" | wc -l | tr -d ' ')
+          if [ "$COUNT" -eq 0 ]; then
+            echo "❌ Source contains no usable domains: $URL"
+            exit 1
+          fi
+          cat "$SOURCE_FILE" >> "$TEMP_RAW"
+          printf '\n' >> "$TEMP_RAW"
+          printf "  %-40s %6s\n" "$SHORT_NAME" "$COUNT"
           TOTAL_BEFORE=$((TOTAL_BEFORE + COUNT))
         done
 
-        awk '
-          { gsub(/\r/, ""); sub(/^[[:space:]]+/, ""); sub(/[[:space:]]+$/, "") }
-          /^[[:space:]]*$/ || /^[[:space:]]*#/ || /^regexp:/ || /^include:/ { next }
-          {
-            sub(/^\+\./, ""); sub(/^domain:/, ""); sub(/^keyword:/, "")
-            sub(/^full:/, ""); sub(/^host:/, ""); sub(/^suffix:/, "")
-            sub(/^root:/, ""); sub(/^\./, ""); sub(/^DOMAIN,/, ""); sub(/^DOMAIN-SUFFIX,/, "")
-            sub(/^DOMAIN-KEYWORD,/, ""); sub(/^GEOSITE,/, ""); sub(/^\*\./, "")
-            sub(/\.$/, "")
-            sub(/@.*$/, ""); sub(/[[:space:]].*$/, "")
-            if ($0 == "" || $0 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ || $0 ~ /:/ || $0 ~ /\.\./ || length($0) > 253 || $0 ~ /[^a-zA-Z0-9._-]/) next
-            if ($0 !~ /\./) {
-              if ($0 != "ru" && $0 != "su" && $0 != "by" && $0 != "moscow" && $0 != "local" && $0 != "lan" && $0 != "localhost" && $0 != "internal" && $0 != "localdomain" && $0 != "example" && $0 != "invalid" && $0 != "test" && $0 !~ /^xn--/) next
-            }
-            print tolower($0)
-          }
-        ' "$TEMP_RAW" | LC_ALL=C sort -u > files/games-list.txt
+        awk -f "$TEMP_DIR/normalize.awk" "$TEMP_RAW" | LC_ALL=C sort -u > "$TEMP_CLEAN"
+        if [ ! -s "$TEMP_CLEAN" ]; then
+          echo "❌ Error: normalized output is empty; refusing to replace the current list."
+          exit 1
+        fi
 
-        if [ ! -s files/games-list.txt ]; then echo "❌ Error: File is empty"; exit 1; fi
-        
-        AFTER_DEDUP=$(wc -l < files/games-list.txt | tr -d ' ')
-        echo "✅ Total domains: $AFTER_DEDUP"
+        AFTER_DEDUP=$(wc -l < "$TEMP_CLEAN" | tr -d ' ')
+        if [ "$AFTER_DEDUP" -lt 100 ]; then
+          echo "❌ Suspiciously small result ($AFTER_DEDUP domains); refusing to publish."
+          exit 1
+        fi
+        mv "$TEMP_CLEAN" files/games-list.txt
+        echo "✅ Sources processed: $SOURCE_INDEX/${#SOURCES[@]}"
+        echo "✅ Valid source entries before deduplication: $TOTAL_BEFORE"
+        echo "✅ Unique domains: $AFTER_DEDUP"
 
     - name: Convert to SRS format
       run: |
-        domains=$(grep -v '^$' files/games-list.txt | jq -R -s 'split("\n") | map(select(length > 0))')
-        echo "{\"version\":1,\"rules\":[{\"domain_suffix\":$domains}]}" | jq '.' > /tmp/games-list.json
-        sing-box rule-set compile --output files/srs/games-list.srs /tmp/games-list.json
+        set -euo pipefail
+        DOMAINS_JSON=$(jq -R -s 'split("\n") | map(select(length > 0))' < files/games-list.txt)
+        DOMAIN_COUNT=$(jq 'length' <<< "$DOMAINS_JSON")
+        if [ "$DOMAIN_COUNT" -lt 100 ]; then
+          echo "❌ Refusing to compile suspiciously small domain list: $DOMAIN_COUNT"
+          exit 1
+        fi
+        jq -n --argjson domains "$DOMAINS_JSON" '{version:1,rules:[{domain_suffix:$domains}]}' > "$RUNNER_TEMP/games-list.json"
+        sing-box rule-set compile --output "$RUNNER_TEMP/games-list.srs" "$RUNNER_TEMP/games-list.json"
+        if [ ! -s "$RUNNER_TEMP/games-list.srs" ]; then
+          echo "❌ sing-box produced an empty SRS file."
+          exit 1
+        fi
+        install -m 0644 "$RUNNER_TEMP/games-list.srs" files/srs/games-list.srs
+        echo "✅ Compiled SRS for $DOMAIN_COUNT domain suffixes"
 
     - name: Commit and push result
       run: |
