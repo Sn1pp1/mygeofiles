@@ -38,7 +38,6 @@
   "BlockIp": [],
   "DomainStrategy": "IPIfNonMatch",
   "RouteOrder": "block-proxy-direct",
-  "UseChunkFiles": true,
   "bypassPrivateIPs": true,
   "bypassLocalDNS": true,
   "isDefault": false,
@@ -47,5 +46,5 @@
   "createdAt": 1781536967627,
   "updatedAt": 1798440360000,
   "sourceURL": "https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/INCY/snp.json",
-  "updateInterval": 21600
+  "updateInterval": 43200
 }
