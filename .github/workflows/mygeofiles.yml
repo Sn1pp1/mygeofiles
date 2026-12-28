@@ -8,6 +8,14 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/mygeofiles.yml'
+      - 'files/direct-list.txt'
+      - 'files/games-list.txt'
+      - 'files/ru-list.txt'
+      - 'files/ru-blocklist.txt'
+      - 'files/torrent-list.txt'
+      - 'files/ru-list-ip.txt'
+      - 'files/ru-blocklist-ip.txt'
+      - 'files/games-list-ip.txt'
 
 env:
   MAX_ARTIFACT_SIZE_MB: 50
