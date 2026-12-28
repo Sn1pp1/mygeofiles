@@ -170,7 +170,7 @@ jobs:
 
           cat "$SOURCE_FILE" >> "$TEMP_RAW"
           echo "" >> "$TEMP_RAW"
-          printf '%s\t%s\n' "$URL" "$COUNT" >> "$RUNNER_TEMP/ru-list.tsv"
+          printf '%s\t%s\n' "$URL" "$COUNT" >> "$RUNNER_TEMP/ru-list-source-stats.tsv"
           rm -f "$SOURCE_FILE"
           printf "  %-40s %6s\n" "$SHORT_NAME..." "$COUNT"
           TOTAL_BEFORE=$((TOTAL_BEFORE + COUNT))
