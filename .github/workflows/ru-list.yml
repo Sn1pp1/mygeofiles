@@ -236,7 +236,9 @@ jobs:
       run: |
         git config user.name "ru-list Bot"
         git config user.email "ru-list-bot@github.com"
-        git add files/ru-list.txt files/srs/ru-list.srs
+        mkdir -p files/source-stats
+        install -m 0644 "$RUNNER_TEMP/ru-list-source-stats.tsv" "files/source-stats/ru-list.tsv"
+        git add files/ru-list.txt files/srs/ru-list.srs "files/source-stats/ru-list.tsv"
         if ! git diff --staged --quiet; then
           git commit -m "🔄 Update ru-list.txt and SRS ($(TZ='Europe/Moscow' date +'%Y-%m-%d %H:%M MSK'))"
           for i in 1 2 3; do
