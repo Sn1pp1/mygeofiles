@@ -77,6 +77,10 @@
 a.ppy.sh
 a.youdao.com
 a4e8s8k3.map2.ssl.hwcdn.net
+aamgame.com
+aamgame.mobi
+aamgame.net
+aamsmart.com
 abdf002.com
 ac-pocketcamp.com
 acesofthunder.net
@@ -103,6 +107,7 @@ arcaea.cn
 arcane.com
 arcraiders.com
 ares.secure.dyn.riotcdn.net
+argo-bdp.com
 arknights.com
 arknights.com.cn
 arma3.com
@@ -110,6 +115,7 @@ armaplatform.com
 artstation.com
 artstationmedia.com
 artstorm.com
+asobostudio.com
 assets.ppy.sh
 assets1.xboxlive.cn
 assets1.xboxlive.com
@@ -121,6 +127,7 @@ awayoutgame.com
 ayudanintendo.com
 bacon.secure.dyn.riotcdn.net
 bandletale.com
+bang-dream.com
 battle.net
 battlebreakers.com
 battlecare.net
@@ -191,6 +198,17 @@ brawlstars.com
 brawlstarsgame.com
 buke999.com
 bungie.net
+bushi-navi.com
+bushimo.jp
+bushiroad-creative.com
+bushiroad-global-online-store.com
+bushiroad-move.com
+bushiroad-music.com
+bushiroad-store.com
+bushiroad-works.com
+bushiroad.co.jp
+bushiroad.com
+bushiroadgames.com
 bx1k.com
 c.ppy.sh
 cache1-ams1.steamcontent.com
@@ -619,6 +637,7 @@ cdpred.services
 cdprojekt.com
 cdprojekt.red
 cdprojektred.com
+cf-vanguard.com
 cgyouxi.com
 championshipseriesleague.com
 changyou.com
@@ -635,6 +654,8 @@ cloudflare.epicgamescdn.com
 cloudsync-prod.s3.amazonaws.com
 cncrivals.com
 codm.com
+comic-growl.com
+comicbushi-web.com
 commandandconquer.com
 competetft.com
 conquerwithcharacter.com
@@ -660,6 +681,7 @@ cygames.com
 cygames.jp
 d1unuk07s6td74.cloudfront.net
 d348twzf7a8p5.cloudfront.net
+d4dj-pj.com
 daoc.net
 darkageofcamelot.com
 darkness-risen.com
@@ -705,6 +727,7 @@ doy2mn9upadnk.cloudfront.net
 dragonage.com
 dragonagekeep.com
 dragonagemovie.com
+dreamorder.com
 drmario-world.com
 dungeonkeeper.cn
 dungeonkeeper.com
@@ -773,6 +796,7 @@ facepunch.com
 fanatical.com
 fastly-download.epicgames.com
 fastly.cdn.steampipe.steamcontent.com
+fc-buddyfight.com
 fce.gg
 feihuo.com
 ffbuddy.com
@@ -783,6 +807,8 @@ fire-emblem-heroes.com
 fireemblemawakening.com
 firesidegatherings.com
 fitgirl-repacks.site
+flightsimulator.azureedge.net
+flightsimulator.com
 flipnotestudio.com
 forevernine.com
 forgecdn.net
@@ -804,6 +830,7 @@ galaxy-promos.gog.com
 game-repack.site
 gameabc.com
 gamebanana.com
+gamebiz.jp
 gamebonfire.com
 gamedownloads-rockstargames-com.akamaized.net
 gameitop.com
@@ -830,6 +857,7 @@ gcloudcstestonly.com
 gclouddolphin.com
 gcloudsdk.com
 gcloudsvcs.com
+gekkan-bushi.com
 genshinimpact.com
 ghostgames.com
 giratina.com
@@ -875,7 +903,9 @@ heroesports.com
 herogame.com
 hextechmayhem.com
 hgto.cc
+hibiki-cast.jp
 highmoonstudios.com
+hikosen.co.jp
 historyofdota.com
 historyofdota.net
 historyofdota.org
@@ -1166,6 +1196,8 @@ nintendoswitch.com.cn
 nintendoswitch.net
 nintendoswitchtogether.com
 nintendowii.com
+njpw.co.jp
+njpw1972.com
 notify.ppy.sh
 noxygames.com
 nzsiteres.com
@@ -1180,6 +1212,7 @@ origin.com
 origin.tv
 orithegame.com
 osu.ppy.sh
+our-notes.jp
 palworldgame.com
 pandanet-igs.com
 papegames.cn
@@ -1284,10 +1317,12 @@ rdatasrv.net
 reachthefinals.com
 realcybertron.com
 realityscan.com
+rebirth-fy.com
 recommendations-api.gog.com
 renovacionxboxlive.com
 resella.jp
 resellablue.com
+revuestarlight.com
 rgmerch.io
 rgpub.io
 riot-client.dyn.riotcdn.net
@@ -1385,6 +1420,7 @@ sekirothegame.com
 sentry.music.163.com
 sentry.ppy.sh
 shadowcomplex.com
+shadowverse-evolve.com
 shengqugames.com
 shyxhy.com
 sierragames.com
@@ -1393,6 +1429,7 @@ sih.app
 silicagame.com
 simcity-buildit.com
 simcity.com
+singworld.net
 skate2.com
 sketchfab.com
 skinswap.com
@@ -1676,8 +1713,11 @@ worldseriesofwarzone.com
 wotblitz.com
 wowsblitz.com
 wplace.live
+ws-blau.com
+ws-tcg.com
 wtmobile.com
 wutheringwaves.cn
+wwr-stardom.com
 xbox.co
 xbox.com
 xbox.eu
