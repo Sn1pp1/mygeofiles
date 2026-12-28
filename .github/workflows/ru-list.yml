@@ -131,11 +131,19 @@ jobs:
         trap "rm -f $TEMP_RAW $TEMP_CLEAN" EXIT
 
         TOTAL_BEFORE=0
+        : > "$RUNNER_TEMP/ru-list-source-stats.tsv"
 
         for URL in "${SOURCES[@]}"; do
           SHORT_NAME=$(echo "$URL" | sed 's|.*/\([^/]*/[^/]*\)$|\1|' | cut -c1-40)
 
-          COUNT=$(curl -fsSL --retry 3 --max-time 30 "$URL" 2>/dev/null | awk '
+          SOURCE_FILE=$(mktemp)
+          if ! curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 90 "$URL" -o "$SOURCE_FILE"; then
+            echo "❌ Source download failed: $URL"
+            rm -f "$SOURCE_FILE"
+            exit 1
+          fi
+
+          COUNT=$(awk '
             { gsub(/\r/, ""); sub(/^[[:space:]]+/, ""); sub(/[[:space:]]+$/, "") }
             /^[[:space:]]*$/ || /^[[:space:]]*#/ || /^regexp:/ || /^include:/ { next }
             {
@@ -152,13 +160,109 @@ jobs:
               c++
             }
             END { print c+0 }
-          ' 2>/dev/null) || COUNT=0
+          ' "$SOURCE_FILE")
 
-          curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 90 "$URL" >> "$TEMP_RAW"
+          if [[ "$COUNT" -eq 0 ]]; then
+            echo "❌ Source contains zero valid domain entries: $URL"
+            rm -f "$SOURCE_FILE"
+            exit 1
+          fi
+
+          cat "$SOURCE_FILE" >> "$TEMP_RAW"
           echo "" >> "$TEMP_RAW"
+          printf '%s\t%s\n' "$URL" "$COUNT" >> "$RUNNER_TEMP/ru-list.tsv"
+          rm -f "$SOURCE_FILE"
           printf "  %-40s %6s\n" "$SHORT_NAME..." "$COUNT"
           TOTAL_BEFORE=$((TOTAL_BEFORE + COUNT))
         done
+
+        PREVIOUS_STATS="files/source-stats/ru-list.tsv"
+        if [[ -s "$PREVIOUS_STATS" ]]; then
+          echo "🔎 Comparing per-source counts with the previous successful build..."
+          while IFS=
+          /^[[:space:]]*$/ || /^[[:space:]]*#/ || /^regexp:/ || /^include:/ { next }
+          {
+            sub(/^\+\./, ""); sub(/^domain:/, ""); sub(/^keyword:/, "")
+            sub(/^full:/, ""); sub(/^host:/, ""); sub(/^suffix:/, "")
+            sub(/^root:/, ""); sub(/^\./, ""); sub(/^DOMAIN,/, ""); sub(/^DOMAIN-SUFFIX,/, "")
+            sub(/^DOMAIN-KEYWORD,/, ""); sub(/^GEOSITE,/, ""); sub(/^\*\./, "")
+            sub(/\.$/, "")
+            sub(/@.*$/, ""); sub(/[[:space:]].*$/, "")
+            if ($0 == "" || $0 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ || $0 ~ /:/ || $0 ~ /\.\./ || length($0) > 253 || $0 ~ /[^a-zA-Z0-9._-]/) next
+            if ($0 !~ /\./) {
+              if ($0 != "ru" && $0 != "su" && $0 != "by" && $0 != "moscow" && $0 != "local" && $0 != "lan" && $0 != "localhost" && $0 != "internal" && $0 != "localdomain" && $0 != "example" && $0 != "invalid" && $0 != "test" && $0 !~ /^xn--/) next
+            }
+            print tolower($0)
+          }
+        ' "$TEMP_RAW" | LC_ALL=C sort -u > "$TEMP_CLEAN"
+
+        if [ ! -s "$TEMP_CLEAN" ]; then echo "❌ Error: normalized output is empty; refusing to publish."; exit 1; fi
+        
+        AFTER_DEDUP=$(wc -l < "$TEMP_CLEAN" | tr -d ' ')
+        if [ "$AFTER_DEDUP" -lt 2000 ]; then
+          echo "❌ Suspiciously small result ($AFTER_DEDUP domains; minimum 2000); refusing to publish."
+          exit 1
+        fi
+        if [ -s "files/ru-list.txt" ]; then
+          OLD_COUNT=$(wc -l < "files/ru-list.txt" | tr -d ' ')
+          ADDED_COUNT=$(comm -13 <(LC_ALL=C sort -u "files/ru-list.txt") <(LC_ALL=C sort -u "$TEMP_CLEAN") | wc -l | tr -d ' ')
+          REMOVED_COUNT=$(comm -23 <(LC_ALL=C sort -u "files/ru-list.txt") <(LC_ALL=C sort -u "$TEMP_CLEAN") | wc -l | tr -d ' ')
+          echo "📊 Change vs previous build: +$ADDED_COUNT added, -$REMOVED_COUNT removed (previous total: $OLD_COUNT)"
+          if [ "$OLD_COUNT" -ge 1000 ] && [ "$REMOVED_COUNT" -gt $((OLD_COUNT / 2)) ]; then
+            echo "❌ More than 50% of the previous domains disappeared; refusing to publish."
+            exit 1
+          fi
+        else
+          echo "ℹ️ No previous output available; initializing comparison baseline."
+        fi
+        mv "$TEMP_CLEAN" files/ru-list.txt
+        echo "✅ Total domains: $AFTER_DEDUP"
+
+    - name: Convert to SRS format
+      run: |
+        set -euo pipefail
+        domains=$(jq -R -s 'split("\n") | map(select(length > 0))' < files/ru-list.txt)
+        DOMAIN_COUNT=$(jq 'length' <<< "$domains")
+        if [ "$DOMAIN_COUNT" -lt 2000 ]; then
+          echo "❌ Refusing to compile suspiciously small domain list: $DOMAIN_COUNT"
+          exit 1
+        fi
+        jq -n --argjson domains "$domains" '{version:1,rules:[{domain_suffix:$domains}]}' > "$RUNNER_TEMP/ru-list.json"
+        sing-box rule-set compile --output "$RUNNER_TEMP/ru-list.srs" "$RUNNER_TEMP/ru-list.json"
+        test -s "$RUNNER_TEMP/ru-list.srs"
+        install -m 0644 "$RUNNER_TEMP/ru-list.srs" files/srs/ru-list.srs
+
+    - name: Commit and push result
+      run: |
+        git config user.name "ru-list Bot"
+        git config user.email "ru-list-bot@github.com"
+        mkdir -p files/source-stats
+        install -m 0644 "$RUNNER_TEMP/ru-list-source-stats.tsv" "files/source-stats/ru-list.tsv"
+        git add files/ru-list.txt files/srs/ru-list.srs "files/source-stats/ru-list.tsv"
+        if ! git diff --staged --quiet; then
+          git commit -m "🔄 Update ru-list.txt and SRS ($(TZ='Europe/Moscow' date +'%Y-%m-%d %H:%M MSK'))"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Changes pushed successfully."
+              exit 0
+            fi
+            echo "Push attempt $i/3 failed."
+            git rebase --abort 2>/dev/null || true
+            if [ "$i" -lt 3 ]; then sleep $((RANDOM % 5 + 1)); fi
+          done
+          echo "ERROR: Unable to push changes after 3 attempts."
+          exit 1
+        fi
+\t' read -r PREVIOUS_URL PREVIOUS_COUNT; do
+            [[ "$PREVIOUS_COUNT" =~ ^[0-9]+$ ]] || continue
+            CURRENT_COUNT=$(awk -F'\t' -v url="$PREVIOUS_URL" '$1 == url { print $2; exit }' "$RUNNER_TEMP/ru-list-source-stats.tsv")
+            [[ "$CURRENT_COUNT" =~ ^[0-9]+$ ]] || continue
+            if [[ "$PREVIOUS_COUNT" -ge 20 && "$CURRENT_COUNT" -lt $((PREVIOUS_COUNT / 10)) ]]; then
+              echo "❌ Source shrank by more than 90%: $PREVIOUS_URL ($PREVIOUS_COUNT -> $CURRENT_COUNT)"
+              exit 1
+            fi
+          done < "$PREVIOUS_STATS"
+        fi
 
         awk '
           { gsub(/\r/, ""); sub(/^[[:space:]]+/, ""); sub(/[[:space:]]+$/, "") }
