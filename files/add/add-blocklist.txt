@@ -26,7 +26,6 @@ beszel.dev
 bgp.tools
 board.zash.run.place
 boberlogs.top
-boosty.to
 boramoraboom.ru
 brave.com
 brave.software
