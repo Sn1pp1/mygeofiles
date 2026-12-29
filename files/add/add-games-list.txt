@@ -3,6 +3,9 @@ faceit-cdn.net
 faceit.com
 logon.wowcircle.me
 ru.logon.wowcircle.me
+wowcircle.net
+wowcircle.com
+wowcircle.me
 roblox.com
 ea.com
 origin.com
