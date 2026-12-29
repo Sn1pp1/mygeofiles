@@ -1112,12 +1112,14 @@ lenta.ru
 lenta.tech
 lerna.ru
 lexgarant.com
+li.ru
 lifestyle-tec.ru
 ligadobra.ru
 ligastavok-csr.ru
 ligastavok.ru
 lipetsk.ru
 list.ru
+liveinternet.ru
 lizaalert.org
 lizaalert.ru
 lmru.tech
@@ -1161,6 +1163,8 @@ mcs.st
 mcx.ru
 mdr.ksn.kaspersky-labs.com
 medflex.ru
+mediametrics.ru
+mediascope.net
 mediumquality.ru
 medlock.ru
 medrocket.me
@@ -1383,6 +1387,7 @@ oknovrossiu.ru
 okolo.app
 oktadm.ru
 oktech.ru
+omgtu.ru
 oms.karelia.ru
 omsk.ru
 omskportal.ru
@@ -1588,6 +1593,7 @@ reg.com
 reg.ru
 regard.ru
 regionvideo.ru
+regprivate.ru
 reklama.mail.ru
 relap.mail.ru
 remanga.org
@@ -2103,6 +2109,7 @@ tkbbank.ru
 tlnkof.xyz
 tlnkoff-open.xyz
 tmiaf.ru
+tns-counter.ru
 tochka-tech.com
 tochka.com
 tok.media
@@ -2530,6 +2537,8 @@ xray.mail.ru
 ya.cc
 ya.ru
 yadi.sk
+yadro.com
+yadro.ru
 yads.tech
 yaklass.ru
 yakutia.ru
