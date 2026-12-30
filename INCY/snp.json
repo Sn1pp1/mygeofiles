@@ -18,8 +18,8 @@
   },
   "Geoipurl": "https://cdn.jsdelivr.net/gh/Sn1pp1/mygeofiles@dat-files/geoip.dat",
   "Geositeurl": "https://cdn.jsdelivr.net/gh/Sn1pp1/mygeofiles@dat-files/geosite.dat",
-  "LastUpdated": 1798613977,
-  "GeoipHash": "335a89590dd706ab2e563c9b58baa0b598d933cad964ef8fbdd2b80e195aa1f9",
+  "LastUpdated": 1798660222,
+  "GeoipHash": "c60bc6674c3af860394d2ebde19d770ea6d9e21d26f44ef4774f30d6a8fa6b7b",
   "GeositeHash": "b09a824d61bf37871796fa5329242b57104f5091ec43fe5311e37901014c8470",
   "DirectSites": [
     "geosite:private",
@@ -47,5 +47,5 @@
   "bypassLocalDNS": true,
   "sourceURL": "https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/INCY/snp.json",
   "updateInterval": 43200,
-  "updatedAt": 1798613977987
+  "updatedAt": 1798660222241
 }
