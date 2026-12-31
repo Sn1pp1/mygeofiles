@@ -157,17 +157,7 @@
           "proxy"
         ],
         "strategy": {
-          "type": "leastLoad",
-          "settings": {
-            "maxRTT": "1500ms",
-            "expected": 2,
-            "baselines": [
-              "80ms",
-              "150ms",
-              "300ms"
-            ],
-            "tolerance": 0.05
-          }
+          "type": "leastping"
         },
         "fallbackTag": "direct"
       }
