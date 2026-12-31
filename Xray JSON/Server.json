@@ -160,7 +160,6 @@
       "protocol": "socks",
       "settings": {
         "udp": true,
-        "auth": "noauth"
       },
       "sniffing": {
         "enabled": true,
