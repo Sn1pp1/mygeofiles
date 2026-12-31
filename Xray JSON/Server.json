@@ -77,35 +77,71 @@
       {
         "type": "field",
         "domain": [
+          "geosite:private"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "ip": [
+          "geoip:private-ip"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "geosite:direct-list"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "geosite:torrent-list"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "geosite:games-list"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "ip": [
+          "geoip:games-list-ip"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "domain": [
           "geosite:ru-blocklist"
         ],
         "outboundTag": "proxy"
       },
       {
+        "type": "field",
         "ip": [
           "geoip:ru-blocklist-ip"
         ],
-        "type": "field",
         "outboundTag": "proxy"
       },
       {
         "type": "field",
         "domain": [
-          "geosite:private",
-          "geosite:direct-list",
-          "geosite:torrent-list",
-          "geosite:games-list",
           "geosite:ru-list"
         ],
         "outboundTag": "direct"
       },
       {
+        "type": "field",
         "ip": [
-          "geoip:private-ip",
-          "geoip:games-list-ip",
           "geoip:ru-list-ip"
         ],
-        "type": "field",
         "outboundTag": "direct"
       },
       {
