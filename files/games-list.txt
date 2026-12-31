@@ -187,6 +187,7 @@ blzdist-phx.necdn.leihuo.netease.com
 blzdist-wow.necdn.leihuo.netease.com
 blzmedia-a.akamaihd.net
 blznav.akamaized.net
+blzstatic.com
 bnetcmsus-a.akamaihd.net
 bnetproduct-a.akamaihd.net
 bnetshopus.akamaized.net
