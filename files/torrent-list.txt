@@ -345,6 +345,7 @@ tracker.e-utp.net
 tracker.eddie4.nl
 tracker.edkj.club
 tracker.electro-torrent.pl
+tracker.enitin.xyz
 tracker.etree.org
 tracker.evergarden.uk
 tracker.ex.ua
@@ -374,7 +375,6 @@ tracker.ilibr.org
 tracker.imgoingto.icu
 tracker.insulaocculta.i2p
 tracker.internetwarriors.net
-tracker.iperson.xyz
 tracker.ipv6tracker.org
 tracker.ipv6tracker.ru
 tracker.ixuexi.click
@@ -443,6 +443,7 @@ tracker.skynetcloud.site
 tracker.skyts.net
 tracker.sloppyta.co
 tracker.startwork.cv
+tracker.swarm.vrma.dev
 tracker.swateam.org.uk
 tracker.t-rb.org
 tracker.tambovnet.org
