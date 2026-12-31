@@ -226,7 +226,7 @@
   "burstObservatory": {
     "pingConfig": {
       "timeout": "5s",
-      "interval": "30s",
+      "interval": "100s",
       "sampling": 3,
       "destination": "http://www.gstatic.com/generate_204",
       "connectivity": ""
