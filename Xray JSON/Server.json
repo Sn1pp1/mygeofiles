@@ -1,17 +1,9 @@
 {
   "dns": {
     "hosts": {
-      "dns.google": [
-        "8.8.8.8",
-        "8.8.4.4"
-      ],
       "dns.quad9.net": [
         "9.9.9.9",
         "149.112.112.112"
-      ],
-      "cloudflare-dns.com": [
-        "1.1.1.1",
-        "1.0.0.1"
       ],
       "freedns.controld.com": [
         "76.76.2.0",
@@ -40,9 +32,6 @@
       {
         "address": "https://common.dot.dns.yandex.net/dns-query",
         "domains": [
-          "geosite:direct-list",
-          "geosite:torrent-list",
-          "geosite:games-list",
           "geosite:ru-list"
         ],
         "skipFallback": true
@@ -50,9 +39,6 @@
       {
         "address": "localhost",
         "domains": [
-          "geosite:direct-list",
-          "geosite:torrent-list",
-          "geosite:games-list",
           "geosite:ru-list"
         ],
         "skipFallback": true
@@ -71,28 +57,13 @@
         ],
         "skipFallback": true
       },
-      {
-        "address": "https://dns.google/dns-query",
-        "domains": [
-          "geosite:ru-blocklist"
-        ],
-        "skipFallback": true
-      },
-      {
-        "address": "https://cloudflare-dns.com/dns-query",
-        "domains": [
-          "geosite:ru-blocklist"
-        ],
-        "skipFallback": true
-      },
       "https://freedns.controld.com/p0",
       "https://dns.quad9.net/dns-query",
-      "https://dns.google/dns-query",
-      "https://cloudflare-dns.com/dns-query",
       "https://common.dot.dns.yandex.net/dns-query"
     ],
     "queryStrategy": "UseIPv4",
-    "disableFallbackIfMatch": true
+    "disableFallbackIfMatch": true,
+    "enableParallelQuery": true
   },
   "routing": {
     "rules": [
