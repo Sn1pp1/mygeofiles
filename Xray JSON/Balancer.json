@@ -171,7 +171,7 @@
       "listen": "127.0.0.1",
       "protocol": "socks",
       "settings": {
-        "udp": true,
+        "udp": true
       },
       "sniffing": {
         "enabled": true,
