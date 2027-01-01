@@ -106,6 +106,7 @@ finbytes.org
 forever-tracker.zooki.xyz
 forever.publictracker.xyz
 free-tracker.zooki.xyz
+freepbx-saltocasa.ddns.net
 freetracker.i2p
 ftp.pet
 funfile.org
@@ -114,7 +115,6 @@ git.vulnix.sh
 grifon.info
 h4.trakx.nibba.trade
 hdreactor.org
-hidden.torrentonline.cc
 hj6quxfmmfeeyuxuqj3lqpbaptdfrq5vjsqvkpcau2b65lrj2cfq.b32.i2p
 home.yxgz.club
 ht.therarbg.to
@@ -375,6 +375,7 @@ tracker.ilibr.org
 tracker.imgoingto.icu
 tracker.insulaocculta.i2p
 tracker.internetwarriors.net
+tracker.iperson.xyz
 tracker.ipv6tracker.org
 tracker.ipv6tracker.ru
 tracker.ixuexi.click
@@ -514,6 +515,7 @@ udp-tracker.adgk.net
 udp.tracker.linvk.com
 ultra.zt.ua
 us-tracker.publictracker.xyz
+utracker.pbh-btn.com
 v2.iperson.xyz
 v6.vito-tracker.space
 valakas.rollo.dnsabr.com
