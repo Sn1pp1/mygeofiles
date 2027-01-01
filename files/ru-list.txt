@@ -143,6 +143,7 @@ alfa-finance.com
 alfa-fx.com
 alfa-pc.com
 alfa-usa.com
+alfa.fp.f6.security
 alfa.me
 alfabank.com
 alfabank.link
@@ -2441,6 +2442,7 @@ vtb-russia.com
 vtb.bank.in
 vtb.com
 vtb.digital
+vtb.fp.f6.security
 vtb.promo
 vtb.ru
 vtb24.com
