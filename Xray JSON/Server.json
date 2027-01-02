@@ -96,10 +96,10 @@
         "outboundTag": "direct"
       },
       {
-        "type": "field",
-        "domain": [
-          "geosite:direct-list-ip"
+        "ip": [
+          "geoip:direct-list-ip"
         ],
+        "type": "field",
         "outboundTag": "direct"
       },
       {
