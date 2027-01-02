@@ -110,7 +110,6 @@ jobs:
           declare -A GEOSITE=(
             ["private"]="https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/private"
             ["direct-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/direct-list.txt"
-            ["direct-list-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/direct-list-ip.txt"
             ["ru-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-list.txt"
             ["ru-blocklist"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-blocklist.txt"
             ["games-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/games-list.txt"
@@ -118,6 +117,7 @@ jobs:
           )
           declare -A GEOIP=(
             ["private-ip"]="https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt"
+            ["direct-list-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/direct-list-ip.txt"
             ["ru-list-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-list-ip.txt"
             ["ru-blocklist-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-blocklist-ip.txt"
             ["games-list-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/games-list-ip.txt"
