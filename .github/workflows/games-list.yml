@@ -62,6 +62,12 @@ jobs:
 
         SOURCES=(
           "https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/add/add-games-list.txt"
+          "https://github.com/hydraponique/roscomvpn-geosite/raw/refs/heads/master/data/epicgames"
+          "https://github.com/hydraponique/roscomvpn-geosite/raw/refs/heads/master/data/escapefromtarkov"
+          "https://github.com/hydraponique/roscomvpn-geosite/raw/refs/heads/master/data/faceit"
+          "https://github.com/hydraponique/roscomvpn-geosite/raw/refs/heads/master/data/origin"
+          "https://github.com/hydraponique/roscomvpn-geosite/raw/refs/heads/master/data/riot"
+          "https://github.com/hydraponique/roscomvpn-geosite/raw/refs/heads/master/data/steam"
           "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/2kgames.list"
           "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/activision-blizzard.list"
           "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/bethesda.list"
