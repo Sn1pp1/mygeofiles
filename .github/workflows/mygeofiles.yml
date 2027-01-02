@@ -213,7 +213,7 @@ jobs:
       - name: Validate and Cleanup
         run: |
           REQUIRED_GEOSITE=(private direct-list ru-list ru-blocklist games-list torrent-list)
-          REQUIRED_GEOIP=(private-ip ru-list-ip ru-blocklist-ip games-list-ip)
+          REQUIRED_GEOIP=(private-ip direct-list-ip ru-list-ip ru-blocklist-ip games-list-ip)
 
           for name in "${REQUIRED_GEOSITE[@]}"; do
             [ -s "data/geosite/$name" ] || { echo "❌ Missing or empty geosite category: $name"; exit 1; }
