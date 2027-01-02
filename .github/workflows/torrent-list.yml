@@ -70,6 +70,7 @@ jobs:
 
           SOURCES=(
             "https://raw.githubusercontent.com/Sn1pp1/mygeofiles/main/files/add/add-torrent-list.txt"
+            "https://github.com/hydraponique/roscomvpn-geosite/raw/refs/heads/master/data/torrent"
             "https://raw.githubusercontent.com/sakib-m/Pi-hole-Torrent-Blocklist/main/all-torrent-trackers.txt"
             "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all_http.txt"
             "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all_https.txt"
