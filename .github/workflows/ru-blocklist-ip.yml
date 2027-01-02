@@ -127,14 +127,14 @@ jobs:
               except ValueError:
                   continue
 
-          ordered = sorted(
-              networks,
-              key=lambda network: (
-                  network.version,
-                  int(network.network_address),
-                  network.prefixlen,
-              ),
-          )
+          ordered = []
+          # Collapse IPv4 and IPv6 independently; never merge across families.
+          for version in (4, 6):
+              ordered.extend(
+                  ipaddress.collapse_addresses(
+                      network for network in networks if network.version == version
+                  )
+              )
 
           if not ordered:
               raise SystemExit("ERROR: No valid IP networks found.")
