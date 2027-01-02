@@ -1,10 +1,13 @@
 1018213540.rsc.cdn77.org
 1440.space
 1917live.red
+1c-bitrix.ru
 1c-connect.com
 1c.fitness
+1c.ru
 1cdialog.com
 1cfresh.com
+1cloud.ru
 1internet.tv
 1l-hit.mail.ru
 1l-hit.vkplay.ru
@@ -27,10 +30,12 @@
 2gis.tj
 2gis.ua
 2gis.uz
+2ip.ru
 2w.ru
 3dnews.ru
 3ds-secure-payment.com
 3ebra.net
+47news.ru
 49gov.ru
 4c.ru
 4epenaxa.com
@@ -45,6 +50,7 @@ abr.ru
 absolutbank.com
 absolutbank.ru
 accesspoint.uz
+aclub.ru
 acmvid.com
 activate.activation-v2.kaspersky.com
 activation-v2.geo.kaspersky.com
@@ -123,6 +129,7 @@ advk.vk.ru
 adygeya.ru
 adygheya.ru
 adygtelecom.com
+aeroflot.ru
 afisha.ru
 agency-adv.ozon.ru
 agroros.ru
@@ -139,6 +146,7 @@ akzs.ru
 albank.ru
 alefbank.com
 alfa-bank.com
+alfa-bank.ru
 alfa-finance.com
 alfa-fx.com
 alfa-pc.com
@@ -152,8 +160,11 @@ alfabank.sale
 alfabank.st
 alfadirect.ru
 alfafinance.biz
+alfafinance.ru
 alfafuture.com
+alfafuture.ru
 alfafx.com
+alfaleasing.ru
 alfaonline.org
 alfapartners.tech
 alfaprivate.com
@@ -221,6 +232,7 @@ appmetrica.yandex.net
 appmetrica.yandex.ru
 appmetrica.yango.com
 appsmail.ru
+appstorrent.ru
 apptracer.ru
 apptrackpets.com
 apteka-april.ru
@@ -258,11 +270,13 @@ attachmail.ru
 attachmy.com
 auchan.ru
 audiohead.ru
+auth-nsdi.ru
 auto.ru
 autobahn.db.com
 autofinancebank.ru
 autokreditbank.ru
 autoru.me
+autowp.ru
 av.ru
 avangard.ru
 aversbank.ru
@@ -275,6 +289,7 @@ avito.tech
 avo.ru
 avs.io
 avto.ru
+avtoto.ru
 avtovokzaly.ru
 azbukainterneta.ru
 azbyka.ru
@@ -283,6 +298,7 @@ b2.mail.ru
 b2c-digest.ru
 b37mrtl.ru
 babki.ru
+baltbank.ru
 baltinvestbank.com
 baltnews.com
 baltnews.lt
@@ -296,6 +312,7 @@ bank131.com
 bank131.ru
 banka-ui.dev
 bankermak.ru
+banki.ru
 bankline.ru
 bankofkazan.ru
 bankonline.center
@@ -343,6 +360,7 @@ bir.ru
 bitrix.info
 bitrix24.com
 bitrix24.net
+bitrix24.ru
 bitrix24.tech
 bitrix24public.com
 bitrixphone.com
@@ -473,6 +491,7 @@ coronaperevod.com
 corp.express
 counter.yandex.ru
 cplsb.ru
+credistory.ru
 credit-zenit.ru
 creditdevelopment.pro
 crediteurope.ru
@@ -480,6 +499,7 @@ creditural.ru
 crimea.ru
 crl.kaspersky.com
 csat.ru
+cscampus.ru
 ctc.media
 ctcru.tech
 cu.ru
@@ -502,6 +522,7 @@ dashlytrack.app
 data-tscbank.ru
 databank.ru
 datacloudmy.com
+dbankcloud.ru
 dbmoscow.ru
 dbo-dengi.online
 dc1-cert.ksn.kaspersky-labs.com
@@ -516,6 +537,7 @@ de-rtnews.com
 de-rtnews.net
 delimobil.ru
 delivery-club.ru
+dellin.ru
 delta-dubbing.online
 deltacredit.ru
 depository.ru
@@ -541,6 +563,7 @@ dikidi.net
 dion.vc
 dixy.ru
 dmir.ru
+dnevnik.ru
 dnl-00.geo.kaspersky.com
 dnl-01.geo.kaspersky.com
 dnl-02.geo.kaspersky.com
@@ -573,6 +596,8 @@ dodostatic.net
 doktor.kr
 dolyame.ru
 dom.gosuslugi.ru
+dom.ru
+domclick.ru
 domrfbank.ru
 donationalerts.com
 donland.ru
@@ -593,6 +618,7 @@ drweb.co.jp
 drweb.com
 drweb.fr
 drweb.kz
+drweb.ru
 drweb.uz
 ds-servers.com
 dsn.host
@@ -694,12 +720,14 @@ faberlic.com
 facct.email
 farmlend.ru
 fasten.ru
+fastvps.ru
 favt.ru
 fedsfm.ru
 ferra.ru
 finambank.ru
 finance.ozon.ru
 finstarbank.ru
+finuslugi.ru
 fipi.ru
 fips.ru
 fivepost.ru
@@ -719,6 +747,7 @@ four-seasons.group
 freeassange.tech
 freede.tech
 freedert.online
+freestylediabetes.ru
 fsb.ru
 fss.ru
 fstec.ru
@@ -737,6 +766,7 @@ gazprombank.com
 gazprombank.investments
 gazprombank.ru
 gazprombank.tech
+gazprompay.ru
 gaztransbank.ru
 gb.ru
 gdebenz.org
@@ -793,6 +823,7 @@ government-nnov.ru
 government.ru
 govvrn.ru
 gpb.ru
+gpmdi.ru
 gptunnel.ru
 gramotei.online
 granat.az
@@ -835,6 +866,7 @@ hello-doc.ru
 hellodoc.app
 hellodoc.ru
 helpdeskeddy.com
+hematonix.ru
 hh.by
 hh.kz
 hh.ru
@@ -850,6 +882,7 @@ huralrk.ru
 hva.im
 i-ola.ru
 ibamoscow.ru
+ican-sinocare.ru
 icbcmoscow.ru
 icq-download.com
 icq-mobile.com
@@ -1072,6 +1105,7 @@ klinikabudzdorov.ru
 knightspeak.com
 kod.ru
 koddobra.ru
+koenig.ru
 kommersant.ru
 konsol.pro
 kontur-inc.com
@@ -1098,6 +1132,7 @@ krasnodar.ru
 krasnodar.su
 krasnoeibeloe.ru
 krasnoyarsk.ru
+krasyar.ru
 krd.ru
 kremlin.ru
 kremlinbank.ru
@@ -1157,7 +1192,9 @@ kuzbank.ru
 kvantora.ai
 lamoda.ru
 lanta.ru
+lava.ru
 lead-pro2023.online
+lemanapro.ru
 lenobl.ru
 lenoblzaks.ru
 lenta.com
@@ -1191,6 +1228,7 @@ lomont.site
 lovina.app
 loyalnost-adv.ozon.ru
 loymax.tech
+lumiflex.ru
 magadan.ru
 magnit.com
 magnit.ru
@@ -1238,6 +1276,7 @@ medsi.pro
 medsi.ru
 medtochka.ru
 medtrum.eu
+medtrum.ru
 megabitus.com
 megafon.cloud
 megafon.com
@@ -1289,6 +1328,7 @@ mirabilis.com
 mirandaicq.com
 mirconnect.ru
 mirpay.ru
+mirpayonline.ru
 miya-news.online
 mizuhogroup.com
 mk-chr.ru
@@ -1377,6 +1417,7 @@ nationalclearingcenter.com
 nationalclearingcentre.com
 nationalclearingcentre.ru
 naydex.net
+nbki.ru
 ncc-qccp.com
 nekto.me
 nektome.online
@@ -1476,6 +1517,7 @@ orbank.ru
 orel-region.ru
 oreloblsovet.ru
 orenburg-gov.ru
+oryol.ru
 oskelly.co
 oskelly.ru
 oskol.city
@@ -1630,6 +1672,7 @@ prvbank.ru
 psb-ocenka.ru
 psb.ru
 psbank.ru
+psblog.ru
 psk.ru
 pskb.com
 pskov.ru
@@ -1641,6 +1684,7 @@ pushgrow.io
 pvubank.com
 pz.help
 qiwi.com
+qms.ru
 qtickets.events
 qtickets.tech
 questions-adv.ozon.ru
@@ -1689,6 +1733,7 @@ rencredit.ru
 renins.com
 report-megafon.ru
 report.ap.yandex-net.ru
+res-nsdi.ru
 reso-med.com
 reso-med.ru
 resocreditbank.ru
@@ -1700,10 +1745,12 @@ retailcrm.tech
 rf-sim-mobile.ru
 rg.ru
 ria.ru
+rkbank.ru
 rkomi.ru
 rkursk.ru
 rncb.ru
 rncoluminis.ru
+rnd.ru
 ro-edu.ru
 robohall.tech
 robotext.io
@@ -1911,6 +1958,7 @@ sberindex.ru
 sberlabs.com
 sberleasing.ru
 sberlogistics.ru
+sbermarket.ru
 sbermarketing.ru
 sbermegamarket.ru
 sbermobile.ru
@@ -1924,6 +1972,7 @@ sbertech.ru
 sbertroika.ru
 sbibankllc.ru
 sbp.ru
+sbpgpb.ru
 sbpvtb.ru
 sbrf.ru
 sbruss.store
@@ -1969,6 +2018,7 @@ servicepipe.tech
 set.ki
 setevoygorodkrasnodar.ru
 setka.ru
+sev.ru
 sevastopol.ru
 seversknet.ru
 sevnb.ru
@@ -1991,6 +2041,7 @@ shopstory.live
 showip.net
 siberianhealth.com
 sibsoc.ru
+simbirsk.ru
 sinara.ru
 sinonim.org
 sipuni.com
@@ -2221,6 +2272,7 @@ tlnkof.xyz
 tlnkoff-open.xyz
 tmiaf.ru
 tns-counter.ru
+tnt-online.ru
 tochka-tech.com
 tochka.com
 tok.media
@@ -2233,6 +2285,7 @@ tomyo.app
 top-fwz1.mail.ru
 top-staging.mail.ru
 topcards.pro
+topdelivery.ru
 topdeposit.pro
 toyota-bank.ru
 tpension.ru
@@ -2249,7 +2302,9 @@ trudvsem.ru
 tsaritsyn.ru
 tsbnk.ru
 tsk.ru
+tsx.x5static.net
 tt.ru
+tu-tu.ru
 tula.ru
 tularegion.ru
 turbopages.org
@@ -2325,11 +2380,13 @@ unitiki.com
 uralfd.ru
 uralprombank.ru
 uralsib.ru
+usedesk.ru
 userapi.com
 userapi.ru
 usocial.pro
 uteka.ru
 uweb.ru
+uxfeedback.ru
 vakobank.com
 vamzakaz.ru
 vbrr.ru
@@ -2341,7 +2398,9 @@ venets-bank.ru
 vetrf.ru
 vezet.ru
 vfbank.ru
+vgtrk.ru
 vhcdn.com
+victoria-group.ru
 vigo.tech
 viju.ru
 vildberis.ru
@@ -2415,6 +2474,7 @@ vladivostok.ru
 vlb100.ru
 vlbb.ru
 vlc.ru
+vlg.ru
 vmailru.net
 vneshtbank.ru
 volgadmin.ru
@@ -2438,11 +2498,14 @@ vskhakasia.ru
 vsrf.ru
 vtb-direct.com
 vtb-grants.fut.ru
+vtb-liga.fut.ru
 vtb-russia.com
 vtb.bank.in
 vtb.com
+vtb.corp.ru
 vtb.digital
 vtb.fp.f6.security
+vtb.fut.ru
 vtb.promo
 vtb.ru
 vtb24.com
@@ -2450,11 +2513,15 @@ vtb24.ru
 vtbbo.ru
 vtbcareer.com
 vtbe.ru
+vtbfamily.ru
 vtbglobalperspectives.com
 vtbindia.com
 vtbkep.site
 vtbpartners.com
 vtbrussia.com
+vtbrussia.ru
+vtbstrana.ru
+vyatka.ru
 vybory.gov.ru
 waildberies.ru
 waldberies.ru
@@ -2586,6 +2653,7 @@ xapi.ozonru.me
 xlnk.ms
 xmail.ru
 xn-----6kc7adj0c9esa.com
+xn----7sb7akeedqd.xn--p1ai
 xn----7sbaba0dc6cdn7cxcj.com
 xn----7sbabae2a0bnvtsfr4loc.com
 xn----7sbabb9bafefpyi3bm2b9a2gra.xn--p1ai
@@ -2672,6 +2740,7 @@ yamal.ru
 yanao.ru
 yandex-ad.cn
 yandex-bank.net
+yandex-images.clstorage.net
 yandex-metrica.ru
 yandex-team.com
 yandex-team.ru
@@ -2762,10 +2831,12 @@ yoomoney.ru
 yota.ru
 yotagamer.ru
 yougile.com
+youla-web-static.mrgcdn.ru
 youla.io
 youla.ru
 yourgood.app
 yuzhno-sakh.ru
+yuzhno-sakhalinsk.ru
 za-group.net
 zabedu.ru
 zaksob.ru
@@ -2780,6 +2851,7 @@ zentotem.net
 ziraatbank.ru
 zlat-go.ru
 zont.online
+zr.ru
 zs74.ru
 zseao.ru
 zskaluga.ru
