@@ -62,8 +62,8 @@
       "https://common.dot.dns.yandex.net/dns-query"
     ],
     "queryStrategy": "UseIPv4",
-    "disableFallbackIfMatch": true,
-    "enableParallelQuery": true
+    "enableParallelQuery": true,
+    "disableFallbackIfMatch": true
   },
   "routing": {
     "rules": [
@@ -82,16 +82,23 @@
         "outboundTag": "direct"
       },
       {
-        "type": "field",
         "ip": [
           "geoip:private-ip"
         ],
+        "type": "field",
         "outboundTag": "direct"
       },
       {
         "type": "field",
         "domain": [
           "geosite:direct-list"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "geosite:direct-list-ip"
         ],
         "outboundTag": "direct"
       },
@@ -110,10 +117,10 @@
         "outboundTag": "direct"
       },
       {
-        "type": "field",
         "ip": [
           "geoip:games-list-ip"
         ],
+        "type": "field",
         "outboundTag": "direct"
       },
       {
@@ -124,10 +131,10 @@
         "balancerTag": "Auto_Balancer"
       },
       {
-        "type": "field",
         "ip": [
           "geoip:ru-blocklist-ip"
         ],
+        "type": "field",
         "balancerTag": "Auto_Balancer"
       },
       {
@@ -138,10 +145,10 @@
         "outboundTag": "direct"
       },
       {
-        "type": "field",
         "ip": [
           "geoip:ru-list-ip"
         ],
+        "type": "field",
         "outboundTag": "direct"
       },
       {
@@ -225,7 +232,7 @@
   "burstObservatory": {
     "pingConfig": {
       "timeout": "5s",
-      "interval": "100s",
+      "interval": "300s",
       "sampling": 3,
       "destination": "http://www.gstatic.com/generate_204",
       "connectivity": ""
