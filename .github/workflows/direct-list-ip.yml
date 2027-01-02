@@ -1,0 +1,229 @@
+name: Build direct-list-ip
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/direct-list-ip.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-direct-list-ip
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go (sing-box fallback)
+        uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          cache: false
+
+      - name: Create output directory
+        run: mkdir -p files/srs
+
+      - name: Download latest sing-box binary
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          RELEASE_JSON=$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 60 \\
+            -H "Accept: application/vnd.github+json" \\
+            -H "Authorization: Bearer $GH_TOKEN" \\
+            https://api.github.com/repos/SagerNet/sing-box/releases/latest)
+          LATEST_TAG=$(jq -er '.tag_name | select(type == "string" and length > 1)' <<< "$RELEASE_JSON")
+
+          VERSION="${LATEST_TAG#v}"
+          if [[ ! "$VERSION" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid sing-box version: $LATEST_TAG"
+            exit 1
+          fi
+
+          ARCHIVE="sing-box-${VERSION}-linux-amd64.tar.gz"
+
+          if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 \\
+            "https://github.com/SagerNet/sing-box/releases/download/${LATEST_TAG}/${ARCHIVE}" -o "$ARCHIVE"; then
+            tar -xzf "$ARCHIVE"
+            sudo install "sing-box-${VERSION}-linux-amd64/sing-box" /usr/local/bin/sing-box
+          else
+            echo "Release archive unavailable; building sing-box from source."
+            go install "github.com/SagerNet/sing-box/cmd/sing-box@v${VERSION}"
+            sudo install "$(go env GOPATH)/bin/sing-box" /usr/local/bin/sing-box
+          fi
+
+          sing-box version
+
+      - name: Download and process Apple IP sources
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TEMP_RAW=$(mktemp)
+          trap 'rm -f "$TEMP_RAW"' EXIT
+
+          SOURCES=(
+            "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/asn/AS714.list"
+            "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/asn/AS6185.list"
+            "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/asn/AS31128.list"
+            "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geoip/apple.list"
+          )
+
+          for URL in "${SOURCES[@]}"; do
+            echo "Downloading: $URL"
+            curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 \\
+              --connect-timeout 15 --max-time 90 "$URL" >> "$TEMP_RAW"
+            printf '\\n' >> "$TEMP_RAW"
+          done
+
+          python3 - "$TEMP_RAW" <<'PY'
+          import ipaddress
+          import sys
+          from pathlib import Path
+
+          raw_path = Path(sys.argv[1])
+          output_path = Path("files/direct-list-ip.txt")
+
+          networks = set()
+          invalid = []
+
+          for line_number, raw_line in enumerate(
+              raw_path.read_text(encoding="utf-8-sig").splitlines(), 1
+          ):
+              value = raw_line.split("#", 1)[0].strip()
+              if not value:
+                  continue
+
+              try:
+                  if "/" not in value:
+                      address = ipaddress.ip_address(value)
+                      value = f"{address}/{address.max_prefixlen}"
+
+                  networks.add(ipaddress.ip_network(value, strict=False))
+              except ValueError:
+                  invalid.append((line_number, raw_line))
+
+          if invalid:
+              for line_number, value in invalid:
+                  print(f"Invalid entry at line {line_number}: {value}")
+              raise SystemExit("ERROR: One or more source entries are invalid.")
+
+          if not networks:
+              raise SystemExit("ERROR: No valid IP networks were downloaded.")
+
+          # Collapse duplicates, contained prefixes and adjacent networks
+          # without changing the total address coverage.
+          collapsed = list(ipaddress.collapse_addresses(networks))
+          ordered = sorted(
+              collapsed,
+              key=lambda network: (
+                  network.version,
+                  int(network.network_address),
+                  network.prefixlen,
+              ),
+          )
+
+          output_path.write_text(
+              "".join(f"{network}\\n" for network in ordered),
+              encoding="utf-8",
+          )
+
+          ipv4_count = sum(network.version == 4 for network in ordered)
+          ipv6_count = sum(network.version == 6 for network in ordered)
+
+          print(f"Unique source networks: {len(networks)}")
+          print(f"Optimized networks: {len(ordered)}")
+          print(f"IPv4: {ipv4_count}; IPv6: {ipv6_count}")
+
+          if not output_path.is_file() or output_path.stat().st_size == 0:
+              raise SystemExit("ERROR: Output file is empty.")
+          PY
+
+      - name: Convert to JSON and compile SRS
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          networks = [
+              line.strip()
+              for line in Path("files/direct-list-ip.txt").read_text(
+                  encoding="utf-8"
+              ).splitlines()
+              if line.strip()
+          ]
+
+          data = {
+              "version": 1,
+              "rules": [
+                  {
+                      "ip_cidr": networks
+                  }
+              ],
+          }
+
+          Path("/tmp/direct-list-ip.json").write_text(
+              json.dumps(data, ensure_ascii=False, indent=2),
+              encoding="utf-8",
+          )
+
+          print(f"IP networks for SRS: {len(networks)}")
+          PY
+
+          sing-box rule-set compile \\
+            --output files/srs/direct-list-ip.srs \\
+            /tmp/direct-list-ip.json
+
+          test -s files/srs/direct-list-ip.srs
+          echo "SRS compiled successfully."
+
+      - name: Commit and push result
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "direct-list-ip Bot"
+          git config user.email "direct-list-ip-bot@github.com"
+
+          git add \\
+            files/direct-list-ip.txt \\
+            files/srs/direct-list-ip.srs
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+            exit 0
+          fi
+
+          git commit -m "🔄 Update direct-list-ip.txt and SRS ($(TZ='Europe/Moscow' date +'%Y-%m-%d %H:%M MSK'))"
+
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Changes pushed successfully."
+              exit 0
+            fi
+
+            echo "Push attempt $i failed."
+            git rebase --abort 2>/dev/null || true
+
+            if [ "$i" -lt 3 ]; then
+              sleep $((RANDOM % 5 + 1))
+            fi
+          done
+
+          echo "ERROR: Unable to push changes."
+          exit 1
