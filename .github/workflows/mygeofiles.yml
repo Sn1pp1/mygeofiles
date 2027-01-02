@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/mygeofiles.yml'
       - 'files/direct-list.txt'
+      - 'files/direct-list-ip.txt'
       - 'files/games-list.txt'
       - 'files/ru-list.txt'
       - 'files/ru-blocklist.txt'
@@ -109,6 +110,7 @@ jobs:
           declare -A GEOSITE=(
             ["private"]="https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/private"
             ["direct-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/direct-list.txt"
+            ["direct-list-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/direct-list-ip.txt"
             ["ru-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-list.txt"
             ["ru-blocklist"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-blocklist.txt"
             ["games-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/games-list.txt"
