@@ -40,21 +40,21 @@ jobs:
         run: |
           set -euo pipefail
 
-          RELEASE_JSON=$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 60 \\
-            -H "Accept: application/vnd.github+json" \\
-            -H "Authorization: Bearer $GH_TOKEN" \\
+          RELEASE_JSON=$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 60 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
             https://api.github.com/repos/SagerNet/sing-box/releases/latest)
           LATEST_TAG=$(jq -er '.tag_name | select(type == "string" and length > 1)' <<< "$RELEASE_JSON")
 
           VERSION="${LATEST_TAG#v}"
-          if [[ ! "$VERSION" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
             echo "Invalid sing-box version: $LATEST_TAG"
             exit 1
           fi
 
           ARCHIVE="sing-box-${VERSION}-linux-amd64.tar.gz"
 
-          if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 \\
+          if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 \
             "https://github.com/SagerNet/sing-box/releases/download/${LATEST_TAG}/${ARCHIVE}" -o "$ARCHIVE"; then
             tar -xzf "$ARCHIVE"
             sudo install "sing-box-${VERSION}-linux-amd64/sing-box" /usr/local/bin/sing-box
@@ -83,9 +83,9 @@ jobs:
 
           for URL in "${SOURCES[@]}"; do
             echo "Downloading: $URL"
-            curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 \\
+            curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 \
               --connect-timeout 15 --max-time 90 "$URL" >> "$TEMP_RAW"
-            printf '\\n' >> "$TEMP_RAW"
+            printf '\n' >> "$TEMP_RAW"
           done
 
           python3 - "$TEMP_RAW" <<'PY'
@@ -136,7 +136,7 @@ jobs:
           )
 
           output_path.write_text(
-              "".join(f"{network}\\n" for network in ordered),
+              "".join(f"{network}\n" for network in ordered),
               encoding="utf-8",
           )
 
@@ -185,8 +185,8 @@ jobs:
           print(f"IP networks for SRS: {len(networks)}")
           PY
 
-          sing-box rule-set compile \\
-            --output files/srs/direct-list-ip.srs \\
+          sing-box rule-set compile \
+            --output files/srs/direct-list-ip.srs \
             /tmp/direct-list-ip.json
 
           test -s files/srs/direct-list-ip.srs
@@ -200,8 +200,8 @@ jobs:
           git config user.name "direct-list-ip Bot"
           git config user.email "direct-list-ip-bot@github.com"
 
-          git add \\
-            files/direct-list-ip.txt \\
+          git add \
+            files/direct-list-ip.txt \
             files/srs/direct-list-ip.srs
 
           if git diff --cached --quiet; then
